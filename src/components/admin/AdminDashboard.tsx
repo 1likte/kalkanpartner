@@ -867,6 +867,31 @@ export function AdminDashboard() {
         </div>
       )}
 
+      {/* Always-Visible Vercel Storage Mode Notice */}
+      {storageMode === "vercel_unconfigured" && (
+        <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6">
+          <div className="flex items-start gap-3 rounded-xl border border-amber-400 bg-amber-50 p-4 text-xs leading-relaxed text-amber-950 sm:text-sm">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+            <div>
+              <p className="font-semibold">
+                Canlı Yayın Kayıt Bağlantısı Henüz Aktif Değil (GITHUB_CMS_TOKEN Eksik)
+              </p>
+              <p className="mt-1">
+                Vercel üzerindeki admin panelinden yaptığınız logo veya metin değişikliklerinin kalıcı olarak GitHub deponuza (
+                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">
+                  1likte/kalkanpartner
+                </code>
+                ) yazılabilmesi için{" "}
+                <strong>Vercel → Project → Settings → Environment Variables</strong>{" "}
+                bölümüne <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">Contents: Read &amp; Write</code> yetkili bir{" "}
+                <code className="rounded bg-amber-100 px-1 py-0.5 font-mono text-[11px]">GITHUB_CMS_TOKEN</code>{" "}
+                ekleyip yeniden deploy etmelisiniz. Aksi halde &ldquo;Değişiklikleri Kaydet&rdquo; butonuna basıldığında değişiklikler kalıcı olarak kaydedilemez.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Main Content Layout */}
       <div className="mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 gap-6 px-4 py-6 sm:px-6 lg:grid-cols-12">
         {/* Sidebar */}
@@ -1321,6 +1346,22 @@ export function AdminDashboard() {
                 />
               </>
             )}
+
+            {/* Bottom Save Action Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border-subtle pt-5">
+              <span className="text-xs text-muted">
+                Yaptığınız değişikliklerin sitede yayınlanması için kaydetmeyi unutmayın.
+              </span>
+              <button
+                type="button"
+                onClick={handleSave}
+                disabled={saving}
+                className="inline-flex items-center gap-1.5 rounded-lg bg-navy px-5 py-2.5 text-xs sm:text-sm font-semibold text-white shadow-xs transition-colors hover:bg-navy-mid disabled:opacity-60"
+              >
+                <Save className="h-4 w-4 text-gold-light" />
+                <span>{saving ? "Kaydediliyor..." : "Değişiklikleri Kaydet"}</span>
+              </button>
+            </div>
           </div>
         </main>
       </div>

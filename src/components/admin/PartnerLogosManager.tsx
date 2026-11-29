@@ -99,7 +99,11 @@ export function PartnerLogosManager({
       showNameWithLogo: true,
       active: true,
     };
-    updateField("items", [...value.items, nextItem]);
+    onChange({
+      ...value,
+      enabled: true,
+      items: [...value.items, nextItem],
+    });
   };
 
   const handleMove = (idx: number, dir: -1 | 1) => {

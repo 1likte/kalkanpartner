@@ -16,10 +16,14 @@ import { basePagesByLocale } from "@/content/pages";
 import { legalContentDefault } from "@/content/legal";
 
 function getGithubConfig() {
-  const token = process.env.GITHUB_CMS_TOKEN || "";
-  const repo = process.env.GITHUB_CMS_REPO || "1likte/kalkanpartner";
-  const branch = process.env.GITHUB_CMS_BRANCH || "main";
-  return { token, repo, branch, enabled: token.length > 0 };
+  const rawToken = (process.env.GITHUB_CMS_TOKEN || "")
+    .trim()
+    .replace(/^['"]+|['"]+$/g, "")
+    .replace(/^(Bearer|token)\s+/i, "")
+    .trim();
+  const repo = (process.env.GITHUB_CMS_REPO || "1likte/kalkanpartner").trim();
+  const branch = (process.env.GITHUB_CMS_BRANCH || "main").trim();
+  return { token: rawToken, repo, branch, enabled: rawToken.length > 0 };
 }
 
 async function fetchOverridesFromGithub(
@@ -155,6 +159,16 @@ export async function PUT(request: Request) {
 
     if (!ghRes.ok) {
       const errText = await ghRes.text();
+      if (ghRes.status === 401) {
+        return NextResponse.json(
+          {
+            status: "error",
+            message:
+              "GitHub kimlik doğrulama hatası (401 Bad credentials): Vercel üzerindeki GITHUB_CMS_TOKEN süresi dolmuş, iptal edilmiş veya hatalı girilmiş. GitHub'da '1likte/kalkanpartner' reposu için 'Contents: Read & Write' yetkili yeni bir Personal Access Token oluşturup Vercel → Settings → Environment Variables alanındaki GITHUB_CMS_TOKEN değerini güncelleyin ve Redeploy yapın.",
+          },
+          { status: 502 }
+        );
+      }
       return NextResponse.json(
         {
           status: "error",
