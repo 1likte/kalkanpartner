@@ -254,13 +254,13 @@ export function PartnerLogosManager({
               : "Şerit şu an kapalı"}
           </span>
         </div>
-        <div className="rounded-xl border border-border-subtle bg-ivory/70 p-4 space-y-2.5">
+        <div className="overflow-hidden rounded-xl border border-border-subtle bg-slate-800/90 pt-4">
           {value.titleTr.trim() && (
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
+            <p className="px-4 pb-2.5 text-xs font-semibold uppercase tracking-[0.22em] text-gold-light">
               {value.titleTr}
             </p>
           )}
-          <div className="rounded-xl border border-gold/25 bg-navy-deep p-4 sm:p-5">
+          <div className="border-t border-gold/25 bg-navy-deep p-4 sm:p-5">
             {previewItems.length === 0 ? (
               <p className="text-xs text-white/65 italic">
                 Henüz aktif firma/kurum eklenmedi. Aşağıdan logo veya isim
