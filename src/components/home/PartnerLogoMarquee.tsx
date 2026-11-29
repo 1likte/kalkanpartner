@@ -28,7 +28,7 @@ function PartnerCard({ item }: { item: PartnerLogoItem }) {
         <img
           src={safeLogo}
           alt={item.name || "Partner"}
-          className="h-12 w-auto max-w-[185px] object-contain sm:h-14"
+          className="h-10 w-auto max-w-[175px] object-contain sm:h-11"
           loading="lazy"
         />
       )}
@@ -60,7 +60,7 @@ function PartnerCard({ item }: { item: PartnerLogoItem }) {
   );
 
   const cardClasses =
-    "inline-flex min-w-[155px] sm:min-w-[180px] shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-white/40 bg-white px-5 py-3 text-center text-navy shadow-md";
+    "inline-flex min-w-[145px] sm:min-w-[170px] shrink-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/40 bg-white px-4 py-2 text-center text-navy shadow-md";
 
   return safeHref ? (
     <a
