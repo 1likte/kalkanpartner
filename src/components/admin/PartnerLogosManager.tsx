@@ -254,66 +254,68 @@ export function PartnerLogosManager({
               : "Şerit şu an kapalı"}
           </span>
         </div>
-        <div className="rounded-xl border border-white/15 bg-navy-deep/95 p-5">
+        <div className="rounded-xl border border-border-subtle bg-ivory/70 p-4 space-y-2.5">
           {value.titleTr.trim() && (
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">
               {value.titleTr}
             </p>
           )}
-          {previewItems.length === 0 ? (
-            <p className="text-xs text-white/65 italic">
-              Henüz aktif firma/kurum eklenmedi. Aşağıdan logo veya isim
-              ekleyip şeridi aktifleştirdiğinizde ana sayfanın alt kısmında
-              buradaki gibi görünecektir.
-            </p>
-          ) : (
-            <div className="flex flex-wrap items-center gap-4">
-              {previewItems.map((item) => {
-                const safeLogo = isSafeImageSrc(item.logoUrl)
-                  ? item.logoUrl.trim()
-                  : "";
-                return (
-                  <div
-                    key={item.id}
-                    className="inline-flex min-w-[155px] flex-col items-center justify-center gap-1.5 rounded-xl border border-white/40 bg-white px-5 py-3 text-center text-navy shadow-md sm:min-w-[180px]"
-                  >
-                    {safeLogo && (
-                      <img
-                        src={safeLogo}
-                        alt={item.name || "Partner"}
-                        className="h-12 w-auto max-w-[185px] object-contain sm:h-14"
-                      />
-                    )}
-                    {(!safeLogo || item.showNameWithLogo) &&
-                      item.name.trim() && (
-                        <div className="space-y-0.5">
-                          <p
-                            className={
-                              safeLogo
-                                ? "text-xs font-semibold leading-tight text-navy sm:text-[13px]"
-                                : "text-sm font-semibold leading-tight text-navy sm:text-base"
-                            }
-                          >
-                            {item.name}
-                          </p>
-                          {item.subtitle.trim() && (
+          <div className="rounded-xl border border-gold/25 bg-navy-deep p-4 sm:p-5">
+            {previewItems.length === 0 ? (
+              <p className="text-xs text-white/65 italic">
+                Henüz aktif firma/kurum eklenmedi. Aşağıdan logo veya isim
+                ekleyip şeridi aktifleştirdiğinizde ana sayfanın alt kısmında
+                görünecektir.
+              </p>
+            ) : (
+              <div className="flex flex-wrap items-center gap-4">
+                {previewItems.map((item) => {
+                  const safeLogo = isSafeImageSrc(item.logoUrl)
+                    ? item.logoUrl.trim()
+                    : "";
+                  return (
+                    <div
+                      key={item.id}
+                      className="inline-flex min-w-[145px] flex-col items-center justify-center gap-1 rounded-xl border border-white/40 bg-white px-4 py-2 text-center text-navy shadow-md sm:min-w-[170px]"
+                    >
+                      {safeLogo && (
+                        <img
+                          src={safeLogo}
+                          alt={item.name || "Partner"}
+                          className="h-10 w-auto max-w-[175px] object-contain sm:h-11"
+                        />
+                      )}
+                      {(!safeLogo || item.showNameWithLogo) &&
+                        item.name.trim() && (
+                          <div className="space-y-0.5">
                             <p
                               className={
                                 safeLogo
-                                  ? "text-[11px] leading-tight text-muted"
-                                  : "text-xs leading-tight text-muted"
+                                  ? "text-xs font-semibold leading-tight text-navy sm:text-[13px]"
+                                  : "text-sm font-semibold leading-tight text-navy sm:text-base"
                               }
                             >
-                              {item.subtitle}
+                              {item.name}
                             </p>
-                          )}
-                        </div>
-                      )}
-                  </div>
-                );
-              })}
-            </div>
-          )}
+                            {item.subtitle.trim() && (
+                              <p
+                                className={
+                                  safeLogo
+                                    ? "text-[11px] leading-tight text-muted"
+                                    : "text-xs leading-tight text-muted"
+                                }
+                              >
+                                {item.subtitle}
+                              </p>
+                            )}
+                          </div>
+                        )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </div>
       </div>
 

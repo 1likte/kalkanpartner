@@ -22,7 +22,7 @@ export function DepartmentsSection({ locale, dict }: DepartmentsSectionProps) {
         : "Klare Leistungsabgrenzung: KALKAN PARTNER erbringt ausschließlich Organisations- und Prozesskoordination. Rechts-/Steuerberatung (RDG), medizinische Behandlungen, Arbeitnehmerüberlassung (AÜG), Immobilienmaklertätigkeiten (§ 34c GewO) und genehmigungspflichtige Fachplanungen erfolgen durch zugelassene Partner.";
 
   return (
-    <section id="services" className="bg-ivory py-16 sm:py-24">
+    <section id="services" className="bg-ivory pt-12 pb-16 sm:pt-16 sm:pb-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold-dark">

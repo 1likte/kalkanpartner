@@ -5,6 +5,7 @@ import { getDictionary } from "@/content";
 import { siteConfig } from "@/config/site";
 import { getPartnerLogosSettings } from "@/lib/cms";
 import { HeroSection } from "@/components/home/HeroSection";
+import { PartnerLogosSection } from "@/components/home/PartnerLogosSection";
 import { DepartmentsSection } from "@/components/home/DepartmentsSection";
 import { WhyUsSection } from "@/components/home/WhyUsSection";
 import { HowWeWorkSection } from "@/components/home/HowWeWorkSection";
@@ -62,6 +63,7 @@ export default async function LocaleHomePage({
   return (
     <>
       <HeroSection locale={locale} dict={dict} partnerLogos={partnerLogos} />
+      <PartnerLogosSection locale={locale} partnerLogos={partnerLogos} />
       <DepartmentsSection locale={locale} dict={dict} />
       <WhyUsSection dict={dict} />
       <HowWeWorkSection dict={dict} />

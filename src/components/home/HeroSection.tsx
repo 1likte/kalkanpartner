@@ -4,7 +4,6 @@ import { ArrowRight, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/content/types";
 import type { PartnerLogosSettings } from "@/lib/cms";
-import { PartnerLogoMarquee } from "./PartnerLogoMarquee";
 
 interface HeroSectionProps {
   locale: Locale;
@@ -15,24 +14,24 @@ interface HeroSectionProps {
 export function HeroSection({ locale, dict, partnerLogos }: HeroSectionProps) {
   const { hero } = dict;
 
-  const activePartnerLogos = partnerLogos?.enabled
-    ? partnerLogos.items.filter(
+  const hasActivePartnerLogos = Boolean(
+    partnerLogos?.enabled &&
+      partnerLogos.items.some(
         (item) =>
           item.active &&
           (item.name.trim().length > 0 || item.logoUrl.trim().length > 0)
       )
-    : [];
-  const showPartnerStrip = activePartnerLogos.length > 0;
-  const showPillars = !(showPartnerStrip && partnerLogos?.replaceHeroPillars);
-  const stripTitle =
-    locale === "tr"
-      ? partnerLogos?.titleTr
-      : locale === "en"
-        ? partnerLogos?.titleEn
-        : partnerLogos?.titleDe;
+  );
+  const showPillars = !(
+    hasActivePartnerLogos && partnerLogos?.replaceHeroPillars
+  );
 
   return (
-    <section className="relative flex min-h-[480px] flex-col justify-between overflow-hidden bg-navy-deep text-white lg:min-h-[510px]">
+    <section
+      className={`relative flex min-h-[480px] flex-col overflow-hidden bg-navy-deep text-white lg:min-h-[520px] ${
+        showPillars ? "justify-between" : "justify-center"
+      }`}
+    >
       {/* Vivid Full-Bleed Business Boulevard Photography with Neutral Readability Scrim */}
       <div className="absolute inset-0">
         <Image
@@ -94,36 +93,10 @@ export function HeroSection({ locale, dict, partnerLogos }: HeroSectionProps) {
         </div>
       </div>
 
-      {/* Full-Width Bottom Hero Strip: Admin Partner Logos and/or Corporate Pillars */}
-      <div className="relative z-10 w-full border-t border-white/15 bg-black/70 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6 sm:py-3.5 lg:px-8">
-          {showPartnerStrip ? (
-            <div className="space-y-4">
-              <div>
-                {stripTitle?.trim() && (
-                  <p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light">
-                    {stripTitle}
-                  </p>
-                )}
-                <PartnerLogoMarquee items={activePartnerLogos} />
-              </div>
-
-              {showPillars && (
-                <div className="grid grid-cols-2 gap-4 border-t border-white/15 pt-4 sm:grid-cols-4">
-                  {hero.pillars.map((pillar) => (
-                    <div key={pillar.label} className="space-y-1">
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
-                        {pillar.label}
-                      </p>
-                      <p className="text-sm font-semibold text-white sm:text-base">
-                        {pillar.value}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-          ) : (
+      {/* Full-Width Bottom Corporate Pillars (shown when partner logos don't replace them) */}
+      {showPillars && (
+        <div className="relative z-10 w-full border-t border-white/15 bg-black/70 backdrop-blur-md">
+          <div className="mx-auto max-w-7xl px-4 py-3.5 sm:px-6 sm:py-4 lg:px-8">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               {hero.pillars.map((pillar) => (
                 <div key={pillar.label} className="space-y-1">
@@ -136,9 +109,9 @@ export function HeroSection({ locale, dict, partnerLogos }: HeroSectionProps) {
                 </div>
               ))}
             </div>
-          )}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
