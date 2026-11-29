@@ -36,8 +36,28 @@ export interface SiteSettings {
   supervisoryAuthority: string;
 }
 
+export interface PartnerLogoItem {
+  id: string;
+  name: string;
+  subtitle: string;
+  logoUrl: string;
+  websiteUrl: string;
+  showNameWithLogo: boolean;
+  active: boolean;
+}
+
+export interface PartnerLogosSettings {
+  enabled: boolean;
+  replaceHeroPillars: boolean;
+  titleDe: string;
+  titleTr: string;
+  titleEn: string;
+  items: PartnerLogoItem[];
+}
+
 export interface CmsOverrides {
   site?: Partial<SiteSettings>;
+  partnerLogos?: Partial<PartnerLogosSettings>;
   dictionary?: Partial<Record<Locale, Partial<Dictionary>>>;
   servicesOverview?: Partial<Record<Locale, Partial<ServicesOverviewContent>>>;
   services?: Partial<
@@ -120,4 +140,20 @@ export function getDefaultSiteSettings(): SiteSettings {
 export function getSiteSettings(): SiteSettings {
   const overrides = readCmsOverridesFromDisk();
   return deepMerge(getDefaultSiteSettings(), overrides.site);
+}
+
+export function getDefaultPartnerLogosSettings(): PartnerLogosSettings {
+  return {
+    enabled: false,
+    replaceHeroPillars: false,
+    titleDe: "Ausgewählte Partner & Institutionen",
+    titleTr: "Çözüm Ortakları & Kurumlar",
+    titleEn: "Selected Partners & Institutions",
+    items: [],
+  };
+}
+
+export function getPartnerLogosSettings(): PartnerLogosSettings {
+  const overrides = readCmsOverridesFromDisk();
+  return deepMerge(getDefaultPartnerLogosSettings(), overrides.partnerLogos);
 }

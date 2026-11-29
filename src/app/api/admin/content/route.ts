@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/admin-auth";
 import {
   CMS_OVERRIDES_REL_PATH,
+  getDefaultPartnerLogosSettings,
   getDefaultSiteSettings,
   readCmsOverridesFromDisk,
   type CmsOverrides,
@@ -90,6 +91,7 @@ export async function GET() {
     storageMode,
     defaults: {
       site: getDefaultSiteSettings(),
+      partnerLogos: getDefaultPartnerLogosSettings(),
       dictionary: baseDictionaries,
       servicesOverview: baseServicesOverview,
       services: baseServicesByLocale,

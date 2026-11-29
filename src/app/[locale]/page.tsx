@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { isValidLocale, LOCALE_META } from "@/i18n/config";
 import { getDictionary } from "@/content";
 import { siteConfig } from "@/config/site";
+import { getPartnerLogosSettings } from "@/lib/cms";
 import { HeroSection } from "@/components/home/HeroSection";
 import { DepartmentsSection } from "@/components/home/DepartmentsSection";
 import { WhyUsSection } from "@/components/home/WhyUsSection";
@@ -56,10 +57,11 @@ export default async function LocaleHomePage({
   }
 
   const dict = getDictionary(locale);
+  const partnerLogos = getPartnerLogosSettings();
 
   return (
     <>
-      <HeroSection locale={locale} dict={dict} />
+      <HeroSection locale={locale} dict={dict} partnerLogos={partnerLogos} />
       <DepartmentsSection locale={locale} dict={dict} />
       <WhyUsSection dict={dict} />
       <HowWeWorkSection dict={dict} />

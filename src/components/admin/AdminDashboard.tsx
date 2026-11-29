@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   ArrowDown,
   ArrowUp,
+  Building2,
   CheckCircle2,
   ExternalLink,
   FileText,
@@ -23,7 +24,11 @@ import {
 } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { SERVICE_SLUGS, type ServiceSlug } from "@/content/services/types";
-import type { CmsOverrides, SiteSettings } from "@/lib/cms";
+import type {
+  CmsOverrides,
+  PartnerLogosSettings,
+  SiteSettings,
+} from "@/lib/cms";
 import type { Dictionary } from "@/content/types";
 import type {
   ServiceDetailContent,
@@ -32,9 +37,11 @@ import type {
 import type { CorporatePagesContent } from "@/content/pages/types";
 import type { LocaleLegalDictionary } from "@/content/legal/types";
 import { BrandLogo } from "@/components/brand/BrandLogo";
+import { PartnerLogosManager } from "@/components/admin/PartnerLogosManager";
 
 interface FullCmsState {
   site: SiteSettings;
+  partnerLogos: PartnerLogosSettings;
   dictionary: Record<Locale, Dictionary>;
   servicesOverview: Record<Locale, ServicesOverviewContent>;
   services: Record<Locale, Record<ServiceSlug, ServiceDetailContent>>;
@@ -44,6 +51,7 @@ interface FullCmsState {
 
 type AdminSectionId =
   | "site"
+  | "partner-logos"
   | "nav-footer"
   | "home"
   | "services-overview"
@@ -537,6 +545,10 @@ export function AdminDashboard() {
     if (!defaults) return null;
     return {
       site: deepMergeLocal(defaults.site, overrides.site),
+      partnerLogos: deepMergeLocal(
+        defaults.partnerLogos,
+        overrides.partnerLogos
+      ),
       dictionary: {
         de: deepMergeLocal(defaults.dictionary.de, overrides.dictionary?.de),
         tr: deepMergeLocal(defaults.dictionary.tr, overrides.dictionary?.tr),
@@ -627,6 +639,8 @@ export function AdminDashboard() {
       const next: CmsOverrides = { ...prev };
       if (activeSection === "site") {
         delete next.site;
+      } else if (activeSection === "partner-logos") {
+        delete next.partnerLogos;
       } else if (activeSection === "nav-footer" || activeSection === "home") {
         if (next.dictionary?.[locale]) {
           const copy = { ...next.dictionary };
@@ -686,6 +700,7 @@ export function AdminDashboard() {
     icon: React.ComponentType<{ className?: string }>;
   }[] = [
     { id: "site", label: "Genel & İletişim", icon: Settings },
+    { id: "partner-logos", label: "Kurum & Firma Logoları", icon: Building2 },
     { id: "nav-footer", label: "Menü, SEO & Footer", icon: Globe },
     { id: "home", label: "Ana Sayfa Bölümleri", icon: Home },
     { id: "services-overview", label: "Hizmetler Genel Sayfa", icon: Layers },
@@ -757,7 +772,7 @@ export function AdminDashboard() {
 
           <div className="flex flex-wrap items-center gap-2.5">
             {/* Language Selector */}
-            {activeSection !== "site" && (
+            {activeSection !== "site" && activeSection !== "partner-logos" && (
               <div className="inline-flex items-center rounded-lg border border-border-subtle bg-ivory p-1 text-xs font-semibold">
                 {(["de", "tr", "en"] as const).map((loc) => (
                   <button
@@ -903,6 +918,28 @@ export function AdminDashboard() {
                     }))
                   }
                   searchQuery={searchQuery}
+                />
+              </>
+            )}
+
+            {activeSection === "partner-logos" && (
+              <>
+                <div className="border-b border-border-subtle pb-4">
+                  <h1 className="font-serif text-2xl font-semibold text-navy">
+                    Ana Sayfa Kurum &amp; Firma Logoları
+                  </h1>
+                  <p className="mt-1 text-xs text-muted">
+                    Ana sayfadaki üst karşılama alanının alt şeridine yazılı kullanım izni alınmış kurum veya iş ortağı firma logoları ve isimleri ekleyin.
+                  </p>
+                </div>
+                <PartnerLogosManager
+                  value={mergedState.partnerLogos}
+                  onChange={(next) =>
+                    setOverrides((prev) => ({
+                      ...prev,
+                      partnerLogos: next,
+                    }))
+                  }
                 />
               </>
             )}
