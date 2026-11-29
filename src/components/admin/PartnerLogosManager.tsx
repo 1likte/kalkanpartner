@@ -20,8 +20,8 @@ interface PartnerLogosManagerProps {
 }
 
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
-const MAX_WIDTH = 400;
-const MAX_HEIGHT = 160;
+const MAX_WIDTH = 560;
+const MAX_HEIGHT = 240;
 
 function isSafeImageSrc(src: string): boolean {
   return /^(https?:\/\/|\/|data:image\/(png|jpeg|jpg|webp);base64,)/i.test(
@@ -267,7 +267,7 @@ export function PartnerLogosManager({
               buradaki gibi görünecektir.
             </p>
           ) : (
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-4">
               {previewItems.map((item) => {
                 const safeLogo = isSafeImageSrc(item.logoUrl)
                   ? item.logoUrl.trim()
@@ -275,23 +275,35 @@ export function PartnerLogosManager({
                 return (
                   <div
                     key={item.id}
-                    className="inline-flex items-center gap-2.5 rounded-lg border border-white/25 bg-white/95 px-4 py-2 text-navy shadow-xs"
+                    className="inline-flex min-w-[155px] flex-col items-center justify-center gap-1.5 rounded-xl border border-white/40 bg-white px-5 py-3 text-center text-navy shadow-md sm:min-w-[180px]"
                   >
                     {safeLogo && (
                       <img
                         src={safeLogo}
                         alt={item.name || "Partner"}
-                        className="h-8 w-auto max-w-[155px] object-contain sm:h-9"
+                        className="h-12 w-auto max-w-[185px] object-contain sm:h-14"
                       />
                     )}
                     {(!safeLogo || item.showNameWithLogo) &&
                       item.name.trim() && (
-                        <div>
-                          <p className="text-xs font-semibold leading-tight text-navy sm:text-sm">
+                        <div className="space-y-0.5">
+                          <p
+                            className={
+                              safeLogo
+                                ? "text-xs font-semibold leading-tight text-navy sm:text-[13px]"
+                                : "text-sm font-semibold leading-tight text-navy sm:text-base"
+                            }
+                          >
                             {item.name}
                           </p>
                           {item.subtitle.trim() && (
-                            <p className="text-[11px] leading-tight text-muted">
+                            <p
+                              className={
+                                safeLogo
+                                  ? "text-[11px] leading-tight text-muted"
+                                  : "text-xs leading-tight text-muted"
+                              }
+                            >
                               {item.subtitle}
                             </p>
                           )}
@@ -503,7 +515,7 @@ export function PartnerLogosManager({
                         className="h-4 w-4 rounded border-border-subtle text-navy focus:ring-gold"
                       />
                       <span className="text-xs font-semibold text-navy">
-                        Logo yanında ismi de göster
+                        Logonun altında ismi de göster
                       </span>
                     </label>
 

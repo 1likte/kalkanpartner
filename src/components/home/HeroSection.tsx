@@ -1,10 +1,10 @@
-/* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/content/types";
 import type { PartnerLogosSettings } from "@/lib/cms";
+import { PartnerLogoMarquee } from "./PartnerLogoMarquee";
 
 interface HeroSectionProps {
   locale: Locale;
@@ -95,76 +95,17 @@ export function HeroSection({ locale, dict, partnerLogos }: HeroSectionProps) {
       </div>
 
       {/* Full-Width Bottom Hero Strip: Admin Partner Logos and/or Corporate Pillars */}
-      <div className="relative z-10 w-full border-t border-white/15 bg-black/65 backdrop-blur-md">
-        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+      <div className="relative z-10 w-full border-t border-white/15 bg-black/70 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 pt-4 pb-5 sm:px-6 lg:px-8">
           {showPartnerStrip ? (
             <div className="space-y-4">
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+              <div>
                 {stripTitle?.trim() && (
-                  <p className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light">
+                  <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light">
                     {stripTitle}
                   </p>
                 )}
-                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
-                  {activePartnerLogos.map((item) => {
-                    const safeHref = /^https?:\/\//i.test(
-                      item.websiteUrl.trim()
-                    )
-                      ? item.websiteUrl.trim()
-                      : "";
-                    const safeLogo =
-                      /^(https?:\/\/|\/|data:image\/(png|jpeg|jpg|webp);base64,)/i.test(
-                        item.logoUrl.trim()
-                      )
-                        ? item.logoUrl.trim()
-                        : "";
-
-                    const content = (
-                      <>
-                        {safeLogo && (
-                          <img
-                            src={safeLogo}
-                            alt={item.name || "Partner"}
-                            className="h-8 w-auto max-w-[155px] object-contain sm:h-9"
-                            loading="lazy"
-                          />
-                        )}
-                        {(!safeLogo || item.showNameWithLogo) &&
-                          item.name.trim() && (
-                            <div>
-                              <p className="text-xs font-semibold leading-tight text-navy sm:text-sm">
-                                {item.name}
-                              </p>
-                              {item.subtitle.trim() && (
-                                <p className="text-[11px] leading-tight text-muted">
-                                  {item.subtitle}
-                                </p>
-                              )}
-                            </div>
-                          )}
-                      </>
-                    );
-
-                    return safeHref ? (
-                      <a
-                        key={item.id}
-                        href={safeHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-3 rounded-lg border border-white/30 bg-white/95 px-4 py-2 text-navy shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-white"
-                      >
-                        {content}
-                      </a>
-                    ) : (
-                      <div
-                        key={item.id}
-                        className="inline-flex items-center gap-3 rounded-lg border border-white/30 bg-white/95 px-4 py-2 text-navy shadow-sm"
-                      >
-                        {content}
-                      </div>
-                    );
-                  })}
-                </div>
+                <PartnerLogoMarquee items={activePartnerLogos} />
               </div>
 
               {showPillars && (
