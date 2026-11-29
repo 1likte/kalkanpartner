@@ -145,7 +145,7 @@ export function getSiteSettings(): SiteSettings {
 export function getDefaultPartnerLogosSettings(): PartnerLogosSettings {
   return {
     enabled: true,
-    replaceHeroPillars: false,
+    replaceHeroPillars: true,
     titleDe: "Ausgewählte Partner & Institutionen",
     titleTr: "Çözüm Ortakları & Kurumlar",
     titleEn: "Selected Partners & Institutions",

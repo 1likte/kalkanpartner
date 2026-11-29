@@ -200,8 +200,7 @@ export function PartnerLogosManager({
               className="h-4 w-4 rounded border-border-subtle text-navy focus:ring-gold"
             />
             <span className="text-xs sm:text-sm font-medium text-ink">
-              4 Bilgi Kartını (Standort / Märkte...) Gizle, Yerine Sadece Logoları
-              Göster
+              Alt şeritte 4 bilgi kartı (Standort / Märkte...) yerine sadece Kurum &amp; Firma Logolarını göster
             </span>
           </label>
         </div>
@@ -282,7 +281,7 @@ export function PartnerLogosManager({
                       <img
                         src={safeLogo}
                         alt={item.name || "Partner"}
-                        className="h-7 w-auto max-w-[130px] object-contain"
+                        className="h-8 w-auto max-w-[155px] object-contain sm:h-9"
                       />
                     )}
                     {(!safeLogo || item.showNameWithLogo) &&

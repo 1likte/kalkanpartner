@@ -32,7 +32,7 @@ export function HeroSection({ locale, dict, partnerLogos }: HeroSectionProps) {
         : partnerLogos?.titleDe;
 
   return (
-    <section className="relative flex min-h-[600px] items-center overflow-hidden bg-navy-deep text-white lg:min-h-[660px]">
+    <section className="relative flex min-h-[580px] flex-col justify-between overflow-hidden bg-navy-deep text-white lg:min-h-[640px]">
       {/* Vivid Full-Bleed Business Boulevard Photography with Neutral Readability Scrim */}
       <div className="absolute inset-0">
         <Image
@@ -47,7 +47,7 @@ export function HeroSection({ locale, dict, partnerLogos }: HeroSectionProps) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-black/15" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 pt-20 pb-14 sm:px-6 sm:pt-28 sm:pb-20 lg:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-4 pt-16 pb-10 sm:px-6 sm:pt-24 sm:pb-12 lg:px-8">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2.5 rounded-full border border-gold/60 bg-black/45 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-gold-light backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-gold" />
@@ -92,97 +92,111 @@ export function HeroSection({ locale, dict, partnerLogos }: HeroSectionProps) {
             <span>{hero.complianceBadge}</span>
           </div>
         </div>
+      </div>
 
-        {/* Structural Corporate Pillars */}
-        {showPillars && (
-          <div className="mt-14 grid grid-cols-2 gap-4 rounded-xl border border-white/20 bg-black/55 p-5 backdrop-blur-md sm:grid-cols-4 sm:p-6 lg:mt-16">
-            {hero.pillars.map((pillar) => (
-              <div key={pillar.label} className="space-y-1">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
-                  {pillar.label}
-                </p>
-                <p className="text-sm font-semibold text-white sm:text-base">
-                  {pillar.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        )}
+      {/* Full-Width Bottom Hero Strip: Admin Partner Logos and/or Corporate Pillars */}
+      <div className="relative z-10 w-full border-t border-white/15 bg-black/65 backdrop-blur-md">
+        <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8">
+          {showPartnerStrip ? (
+            <div className="space-y-4">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+                {stripTitle?.trim() && (
+                  <p className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light">
+                    {stripTitle}
+                  </p>
+                )}
+                <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+                  {activePartnerLogos.map((item) => {
+                    const safeHref = /^https?:\/\//i.test(
+                      item.websiteUrl.trim()
+                    )
+                      ? item.websiteUrl.trim()
+                      : "";
+                    const safeLogo =
+                      /^(https?:\/\/|\/|data:image\/(png|jpeg|jpg|webp);base64,)/i.test(
+                        item.logoUrl.trim()
+                      )
+                        ? item.logoUrl.trim()
+                        : "";
 
-        {/* Admin-Managed Partner & Institution Trust Strip */}
-        {showPartnerStrip && (
-          <div
-            className={
-              showPillars
-                ? "mt-4 rounded-xl border border-white/20 bg-black/55 px-5 py-4 backdrop-blur-md sm:px-6"
-                : "mt-14 rounded-xl border border-white/20 bg-black/55 p-5 backdrop-blur-md sm:p-6 lg:mt-16"
-            }
-          >
-            {stripTitle?.trim() && (
-              <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
-                {stripTitle}
-              </p>
-            )}
-            <div className="flex flex-wrap items-center gap-3">
-              {activePartnerLogos.map((item) => {
-                const safeHref = /^https?:\/\//i.test(item.websiteUrl.trim())
-                  ? item.websiteUrl.trim()
-                  : "";
-                const safeLogo =
-                  /^(https?:\/\/|\/|data:image\/(png|jpeg|jpg|webp);base64,)/i.test(
-                    item.logoUrl.trim()
-                  )
-                    ? item.logoUrl.trim()
-                    : "";
-
-                const content = (
-                  <>
-                    {safeLogo && (
-                      <img
-                        src={safeLogo}
-                        alt={item.name || "Partner"}
-                        className="h-7 w-auto max-w-[130px] object-contain"
-                        loading="lazy"
-                      />
-                    )}
-                    {(!safeLogo || item.showNameWithLogo) &&
-                      item.name.trim() && (
-                        <div>
-                          <p className="text-xs font-semibold leading-tight text-navy sm:text-sm">
-                            {item.name}
-                          </p>
-                          {item.subtitle.trim() && (
-                            <p className="text-[11px] leading-tight text-muted">
-                              {item.subtitle}
-                            </p>
+                    const content = (
+                      <>
+                        {safeLogo && (
+                          <img
+                            src={safeLogo}
+                            alt={item.name || "Partner"}
+                            className="h-8 w-auto max-w-[155px] object-contain sm:h-9"
+                            loading="lazy"
+                          />
+                        )}
+                        {(!safeLogo || item.showNameWithLogo) &&
+                          item.name.trim() && (
+                            <div>
+                              <p className="text-xs font-semibold leading-tight text-navy sm:text-sm">
+                                {item.name}
+                              </p>
+                              {item.subtitle.trim() && (
+                                <p className="text-[11px] leading-tight text-muted">
+                                  {item.subtitle}
+                                </p>
+                              )}
+                            </div>
                           )}
-                        </div>
-                      )}
-                  </>
-                );
+                      </>
+                    );
 
-                return safeHref ? (
-                  <a
-                    key={item.id}
-                    href={safeHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-lg border border-white/25 bg-white/95 px-4 py-2 text-navy shadow-xs transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-white"
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <div
-                    key={item.id}
-                    className="inline-flex items-center gap-2.5 rounded-lg border border-white/25 bg-white/95 px-4 py-2 text-navy shadow-xs"
-                  >
-                    {content}
-                  </div>
-                );
-              })}
+                    return safeHref ? (
+                      <a
+                        key={item.id}
+                        href={safeHref}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-3 rounded-lg border border-white/30 bg-white/95 px-4 py-2 text-navy shadow-sm transition-all hover:-translate-y-0.5 hover:border-gold hover:bg-white"
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <div
+                        key={item.id}
+                        className="inline-flex items-center gap-3 rounded-lg border border-white/30 bg-white/95 px-4 py-2 text-navy shadow-sm"
+                      >
+                        {content}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {showPillars && (
+                <div className="grid grid-cols-2 gap-4 border-t border-white/15 pt-4 sm:grid-cols-4">
+                  {hero.pillars.map((pillar) => (
+                    <div key={pillar.label} className="space-y-1">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
+                        {pillar.label}
+                      </p>
+                      <p className="text-sm font-semibold text-white sm:text-base">
+                        {pillar.value}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
-          </div>
-        )}
+          ) : (
+            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+              {hero.pillars.map((pillar) => (
+                <div key={pillar.label} className="space-y-1">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-gold-light">
+                    {pillar.label}
+                  </p>
+                  <p className="text-sm font-semibold text-white sm:text-base">
+                    {pillar.value}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );
