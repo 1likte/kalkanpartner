@@ -31,15 +31,22 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "Tätigkeitsbereich",
           paragraphs: [
-            "Semra Kalkan – KALKAN PARTNER ist ein international ausgerichtetes Dienstleistungs- und Koordinationsunternehmen mit Sitz in Deutschland.",
-            "Das Leistungsspektrum umfasst insbesondere internationale Personalvermittlungs- und Kandidatenkoordination, Relocation- und Organisationsleistungen, Behörden- und Dokumentenkoordination, Übersetzungs- und Kommunikationsservices, Unterstützung bei internationalen Geschäftsvorhaben, Koordination im Bereich Medizintourismus, digitale und KI-gestützte Lösungen, Bildungs- und Familienservices sowie operative Restaurant- und Küchenlösungen.",
+            "Semra Kalkan – KALKAN PARTNER ist ein international ausgerichtetes Dienstleistungs- und Koordinationsunternehmen (Einzelunternehmen) mit Sitz in Deutschland.",
+            "Das Leistungsspektrum umfasst internationale Personalvermittlungs- und Kandidatenkoordination, Büro- und Bewerbungsservice, Umzugs- und Ansiedlungsorganisation, Behörden- und Dokumentenkoordination, Übersetzungs- und Kommunikationskoordination, organisatorische Unterstützung bei Unternehmensaufbau und Markteintritt, Koordination im Medizintourismus, digitale Dienstleistungen und KI-gestützte Prozesslösungen, Familien- und Bildungsservices sowie konzeptionelle Gastronomie-, Menü- und Küchenkonzeption einschließlich Beschaffungsvorbereitung.",
           ],
         },
         {
           heading: "Hinweis zum Leistungsumfang & rechtliche Abgrenzung",
           paragraphs: [
-            "Die angebotenen Leistungen umfassen je nach Auftrag organisatorische, kommunikative, recherchierende und koordinierende Tätigkeiten.",
-            "KALKAN PARTNER erbringt keine eigenständige Rechtsberatung im Sinne des Rechtsdienstleistungsgesetzes (RDG), keine Steuerberatung, keine medizinische Diagnose oder Behandlung, keine Arbeitnehmerüberlassung (AÜG) sowie keine erlaubnispflichtige Immobilienmaklertätigkeit gemäß § 34c GewO. Tätigkeiten, für die eine besondere gesetzliche Zulassung oder berufliche Qualifikation erforderlich ist, werden ausschließlich durch unabhängige, entsprechend befugte Berufsträger oder autorisierte Einrichtungen durchgeführt.",
+            "Die angebotenen Leistungen umfassen je nach Auftrag ausschließlich erlaubnisfreie organisatorische, kommunikative, recherchierende, konzeptionelle und koordinierende Tätigkeiten.",
+            "KALKAN PARTNER erbringt keine eigenständige Rechtsberatung oder rechtliche Vertretung im Sinne des Rechtsdienstleistungsgesetzes (RDG), keine Steuer- oder Wirtschaftsprüfungsberatung, keine medizinische Diagnose, Beratung oder Behandlung, keine Reiseveranstaltertätigkeit im Sinne der §§ 651a ff. BGB, keine Arbeitnehmerüberlassung (AÜG), keine erlaubnispflichtige Immobilienmaklertätigkeit gemäß § 34c GewO, keinen eigenen Warenhandel mit Küchenausstattungen und keine baulichen Planungs-, Architekten- oder handwerklichen Installationsleistungen. Tätigkeiten, für die eine besondere gesetzliche Zulassung oder berufliche Qualifikation erforderlich ist, werden ausschließlich durch unabhängige, entsprechend befugte Berufsträger oder autorisierte Einrichtungen durchgeführt.",
+          ],
+        },
+        {
+          heading: "Haftung für Inhalte & externe Links",
+          paragraphs: [
+            "Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir übernehmen jedoch keine Gewähr für die Vollständigkeit, Aktualität oder fachliche Verbindlichkeit allgemeiner Informations- und Ratgebertexte; verbindliche Auskünfte erfolgen stets erst im Rahmen individueller Projektvereinbarungen.",
+            "Unser Angebot enthält reine externe Verlinkungen zu Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.",
           ],
         },
         {
@@ -59,7 +66,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
     privacy: {
       seoTitle: "Datenschutzerklärung | Semra Kalkan – KALKAN PARTNER",
       seoDescription:
-        "DSGVO-konforme Datenschutzerklärung für KALKAN PARTNER einschließlich Informationen zu Hosting (Vercel), Speicherdauer, Medizintourismus (Art. 9 DSGVO) und Betroffenenrechten.",
+        "DSGVO-konforme Datenschutzerklärung für KALKAN PARTNER einschließlich Informationen zu Hosting (Vercel), E-Mail-Versand, Speicherdauer, Medizintourismus (Art. 9 DSGVO) und Betroffenenrechten.",
       badge: "DSGVO · DATENSCHUTZ",
       title: "Datenschutzerklärung",
       subtitle:
@@ -87,7 +94,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           heading: "3. Kontaktformular, E-Mail-Kommunikation & Speicherdauer",
           paragraphs: [
             "Wenn Sie uns über das Kontaktformular oder per E-Mail kontaktieren, verarbeiten wir Ihre Angaben (Kundentyp, gewählter Fachbereich, Land, Vor- und Nachname, E-Mail-Adresse, optionale Telefonnummer sowie Ihre Nachricht). Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Durchführung vorvertraglicher Maßnahmen bzw. Vertragserfüllung) sowie bei allgemeinen Anfragen Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der sachgerechten Beantwortung).",
-            "Für den technischen E-Mail-Versand von Formularanfragen nutzen wir entweder den verschlüsselten SMTP-Postausgang unseres eigenen geschäftlichen E-Mail-Postfachs oder den Transaktions-E-Mail-Dienst Resend Inc., 2261 Market Street #4818, San Francisco, CA 94114, USA (auf Grundlage eines Auftragsverarbeitungsvertrags gemäß Art. 28 DSGVO sowie EU-US Data Privacy Framework / Standardvertragsklauseln nach Art. 45, 46 DSGVO). Kundenanfragen werden nicht in einer externen Website-Datenbank gespeichert, sondern direkt als E-Mail an unser Geschäftspostfach zugestellt.",
+            "Für die geschäftliche E-Mail-Kommunikation nutzen wir den verschlüsselten SMTP-Server unseres deutschen E-Mail-Anbieters (z. B. STRATO AG, Berlin, mit Auftragsverarbeitungsvertrag gemäß Art. 28 DSGVO) oder optional den Transaktions-E-Mail-Dienst Resend Inc., 2261 Market Street #4818, San Francisco, CA 94114, USA (auf Grundlage eines Art.-28-DPA sowie EU-US Data Privacy Framework / Standardvertragsklauseln nach Art. 45, 46 DSGVO). Kundenanfragen werden nicht in einer externen Website-Datenbank gespeichert, sondern direkt an unser Geschäftspostfach zugestellt.",
             "Speicherdauer: Ihre Anfragedaten werden gelöscht, sobald Ihr Anliegen abschließend bearbeitet wurde und der Zweck der Speicherung entfällt, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Soweit geschäfts- oder steuerrechtlich relevante Korrespondenz vorliegt, gelten die gesetzlichen Aufbewahrungsfristen von 6 Jahren (§ 257 HGB) bzw. 10 Jahren (§ 147 AO).",
           ],
         },
@@ -107,31 +114,39 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "6. Externe Kontaktlinks zu WhatsApp & Telegram",
+          heading: "6. Externe Verlinkungen zu Messengern & sozialen Netzwerken",
           paragraphs: [
-            "Auf unserer Website stellen wir reine externe Verlinkungen zu WhatsApp (WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland / Meta Platforms Inc., USA) und Telegram (Telegram FZ-LLC) bereit. Beim bloßen Besuch unserer Website werden keinerlei Daten an diese Anbieter übertragen. Erst wenn Sie aktiv auf den jeweiligen Button klicken, wird eine Verbindung zum jeweiligen Dienst hergestellt und es gelten die Datenschutzbestimmungen des jeweiligen Betreibers. Die Nutzung von Messengern erfolgt freiwillig (Art. 6 Abs. 1 lit. a bzw. lit. b DSGVO).",
+            "Auf unserer Website stellen wir ausschließlich reine externe Verlinkungen zu WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC) sowie – sofern aktiv geschaltet – zu unseren Unternehmensprofilen bei Instagram, LinkedIn, Facebook, YouTube und TikTok bereit. Es werden keine eingebetteten Social-Media-Plugins oder Tracking-Pixel eingesetzt.",
+            "Beim bloßen Besuch unserer Website werden keinerlei Daten an diese Plattformen übertragen. Erst wenn Sie aktiv auf den jeweiligen Link klicken, wird eine Verbindung zum Dienst des jeweiligen Anbieters hergestellt und es gelten dessen Datenschutzbestimmungen. Die Nutzung dieser Kanäle erfolgt freiwillig (Art. 6 Abs. 1 lit. a bzw. lit. b DSGVO).",
           ],
         },
         {
           heading: "7. Lokale Schriftarten, Cookies & Administrationsbereich (§ 25 Abs. 2 TDDDG)",
           paragraphs: [
             "Schriftarten werden lokal von unserem eigenen Server ausgeliefert (selbstgehostete Webfonts); beim Seitenaufruf findet keine Verbindung zu Servern von Google Fonts statt.",
-            "Unsere Website setzt keine Analyse-, Tracking- oder Werbe-Cookies ein. Lediglich bei Anmeldung im geschützten Administrationsbereich wird ein technisch zwingend erforderliches, kryptografisch signiertes Sitzungs-Cookie (HttpOnly, Speicherdauer max. 12 Stunden) gemäß § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO gespeichert.",
+            "Unsere Website setzt keine Analyse-, Tracking- oder Werbe-Cookies ein. Lediglich bei Anmeldung im geschützten Administrationsbereich (/admin) wird ein technisch zwingend erforderliches, kryptografisch signiertes Sitzungs-Cookie (HttpOnly, Speicherdauer max. 12 Stunden) gemäß § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO gespeichert.",
           ],
         },
         {
-          heading: "8. Pflicht zur Bereitstellung von Daten & Keine automatisierte Entscheidungsfindung",
+          heading: "8. Pflicht zur Bereitstellung von Daten & keine automatisierte Entscheidungsfindung",
           paragraphs: [
             "Die Bereitstellung Ihrer personenbezogenen Daten ist weder gesetzlich noch vertraglich vorgeschrieben; für die Bearbeitung einer Kontaktanfrage oder den Abschluss eines Koordinationsauftrags sind die als Pflichtfelder gekennzeichneten Basisangaben jedoch erforderlich. Ohne diese Angaben können wir Ihre Anfrage nicht bearbeiten (Art. 13 Abs. 2 lit. e DSGVO).",
             "Eine automatisierte Entscheidungsfindung einschließlich Profiling gemäß Art. 22 DSGVO findet nicht statt.",
           ],
         },
         {
-          heading: "9. Widerrufsrecht, Betroffenenrechte & Zuständige Aufsichtsbehörde",
+          heading: "9. Widerrufsrecht, Betroffenenrechte, Widerspruch (Art. 21) & Aufsichtsbehörde",
           paragraphs: [
             "Widerruf von Einwilligungen (Art. 7 Abs. 3 DSGVO): Eine erteilte Einwilligung können Sie jederzeit formlos (z. B. per E-Mail an kontakt@kalkanpartner.de) mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.",
-            "Betroffenenrechte: Sie haben nach Maßgabe der gesetzlichen Bestimmungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO), Datenübertragbarkeit (Art. 20 DSGVO) sowie Widerspruch gegen Verarbeitungen auf Basis von Art. 6 Abs. 1 lit. f DSGVO (Art. 21 DSGVO).",
+            "Betroffenenrechte: Sie haben nach Maßgabe der gesetzlichen Bestimmungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) sowie Datenübertragbarkeit (Art. 20 DSGVO).",
+            "Besonderes Widerspruchsrecht gemäß Art. 21 DSGVO: Soweit wir personenbezogene Daten auf Grundlage unseres berechtigten Interesses nach Art. 6 Abs. 1 lit. f DSGVO verarbeiten, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen diese Verarbeitung einzulegen. Nach Ihrem Widerspruch verarbeiten wir diese Daten nicht mehr, es sei denn, es bestehen zwingende schutzwürdige Gründe.",
             "Beschwerderecht bei der Aufsichtsbehörde (Art. 77 DSGVO): Ihnen steht das Recht auf Beschwerde bei einer Datenschutz-Aufsichtsbehörde zu. Für unseren Unternehmenssitz in Baden-Württemberg ist zuständig: Der Landesbeauftragte für Datenschutz und Informationsfreiheit Baden-Württemberg (LfDI BW), Lautenschlagerstraße 20, 70173 Stuttgart (Postanschrift: Postfach 10 29 32, 70025 Stuttgart), Website: https://www.baden-wuerttemberg.datenschutz.de.",
+          ],
+        },
+        {
+          heading: "10. Stand & Aktualität dieser Datenschutzerklärung",
+          paragraphs: [
+            "Stand: November 2026. Bei rechtlichen Änderungen oder Erweiterungen unseres digitalen Angebots wird diese Datenschutzerklärung entsprechend aktualisiert.",
           ],
         },
       ],
@@ -151,26 +166,28 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "§ 1 Geltungsbereich & Vertragspartner",
           paragraphs: [
-            "Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge über Organisations-, Kommunikations-, Recherche- und Koordinationsleistungen zwischen Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Deutschland (nachfolgend „KALKAN PARTNER“) und ihren Auftraggebern.",
+            "Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge über Organisations-, Kommunikations-, Recherche-, Konzeptions- und Koordinationsleistungen zwischen Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Deutschland (nachfolgend „KALKAN PARTNER“) und ihren Auftraggebern.",
             "Das Angebot richtet sich sowohl an Unternehmer im Sinne des § 14 BGB (B2B) als auch an Verbraucher im Sinne des § 13 BGB (B2C). Abweichende Geschäftsbedingungen eines Unternehmers finden keine Anwendung, es sei denn, KALKAN PARTNER stimmt ihrer Geltung ausdrücklich in Textform zu.",
           ],
         },
         {
-          heading: "§ 2 Leistungsgegenstand & Rechtliche Abgrenzung",
+          heading: "§ 2 Leistungsgegenstand & rechtliche Abgrenzung",
           paragraphs: [
-            "KALKAN PARTNER erbringt als Dienstvertrag (§§ 611 ff. BGB) organisatorische, sprachlich-kommunikative, recherchierende und koordinierende Unterstützungsleistungen gemäß dem jeweils individuell vereinbarten Angebot. Ein bestimmter behördlicher, wirtschaftlicher oder medizinischer Erfolg wird nicht geschuldet.",
+            "KALKAN PARTNER erbringt als Dienstvertrag (§§ 611 ff. BGB) organisatorische, sprachlich-kommunikative, recherchierende, konzeptionelle und koordinierende Unterstützungsleistungen gemäß dem jeweils individuell vereinbarten Angebot. Ein bestimmter behördlicher, wirtschaftlicher oder medizinischer Erfolg wird nicht geschuldet.",
           ],
           bullets: [
-            "Keine Rechtsberatung oder Rechtsvertretung im Sinne des RDG sowie keine Steuerberatung",
+            "Keine Rechtsberatung oder rechtliche Vertretung im Sinne des RDG sowie keine Steuer- oder Wirtschaftsprüfungsberatung",
             "Keine medizinische Diagnose, Beratung, Therapie oder Heilungsgarantie; Behandlungsverträge entstehen ausschließlich direkt mit autorisierten Kliniken",
+            "Keine Reiseveranstaltertätigkeit im Sinne der §§ 651a ff. BGB",
             "Keine Arbeitnehmerüberlassung (AÜG) und keine erlaubnispflichtige Immobilienvermittlung gemäß § 34c GewO",
-            "Keine genehmigungspflichtigen Architektur-, Statik-, Elektro-, Gas-, Brandschutz- oder Lüftungsfachplanungen",
+            "Kein eigener Warenhandel und keine Lagerhaltung; Kaufverträge über Küchenausstattungen werden direkt zwischen Kunde und Lieferant geschlossen",
+            "Keine genehmigungspflichtigen Architektur-, Statik-, Elektro-, Gas-, Brandschutz- oder Lüftungsfachplanungen sowie keine handwerklichen Installationsleistungen",
           ],
         },
         {
           heading: "§ 3 Besondere Regelungen für Personalvermittlung & Medizintourismus",
           paragraphs: [
-            "Personalvermittlung: Arbeitsverträge kommen ausschließlich direkt zwischen Arbeitgeber und Arbeitnehmer zustande. Von stellensuchenden Bewerbern wird keine unzulässige Vermittlungsvergütung erhoben; eine etwaige Koordinations- oder Erfolgsvergütung im Bereich Personalgewinnung richtet sich nach gesonderter schriftlicher Vereinbarung mit dem jeweiligen Auftraggeber (i. d. R. Arbeitgeber) einschließlich individuell vereinbarter Fälligkeits- und Nachbesetzungsregelungen.",
+            "Personalvermittlung: Arbeitsverträge kommen ausschließlich direkt zwischen Arbeitgeber und Arbeitnehmer zustande. Von stellensuchenden Bewerbern wird gemäß den gesetzlichen Vorgaben (§§ 296 ff. SGB III) keine unzulässige Vermittlungsvergütung erhoben; eine etwaige Koordinations- oder Erfolgsvergütung richtet sich nach gesonderter schriftlicher Vereinbarung mit dem jeweiligen Auftraggeber (i. d. R. Arbeitgeber).",
             "Medizintourismus-Koordination: KALKAN PARTNER übernimmt ausschließlich Kommunikations-, Übersetzungs- und Reisekoordination mit autorisierten Gesundheitseinrichtungen in der Türkei. Für die medizinische Aufklärung, Durchführung und Nachsorge haftet allein der jeweilige medizinische Leistungserbringer. KALKAN PARTNER kann für die Koordinationsleistung entweder ein mit dem Kunden vereinbartes Servicehonorar oder eine Vermittlungs-/Servicevergütung von der autorisierten Partnerinstitution erhalten.",
           ],
         },
@@ -193,7 +210,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           paragraphs: [
             "KALKAN PARTNER haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei schuldhafter Verletzung von Leben, Körper oder Gesundheit.",
             "Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten (Kardinalpflichten, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags überhaupt erst ermöglicht und auf deren Einhaltung der Vertragspartner regelmäßig vertrauen darf) ist die Haftung der Höhe nach auf den bei Vertragsschluss vorhersehbaren, vertragstypischen Schaden begrenzt. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.",
-            "KALKAN PARTNER haftet nicht für Leistungen, Arbeitsergebnisse oder Pflichtverletzungen unabhängiger Dritter (z. B. Arbeitgeber, Vermieter, Behörden, Rechtsanwälte, Steuerberater, Fachplaner oder Kliniken), mit denen der Kunde eigene Vertragsbeziehungen eingeht.",
+            "KALKAN PARTNER haftet nicht für Leistungen, Arbeitsergebnisse oder Pflichtverletzungen unabhängiger Dritter (z. B. Arbeitgeber, Vermieter, Behörden, Rechtsanwälte, Steuerberater, Fachplaner, Lieferanten oder Kliniken), mit denen der Kunde eigene Vertragsbeziehungen eingeht.",
           ],
         },
         {
@@ -229,6 +246,10 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
             "Datum: — (*) Unzutreffendes streichen.",
           ],
         },
+        {
+          heading: "Stand der Bedingungen",
+          paragraphs: ["Stand: November 2026."],
+        },
       ],
     },
   },
@@ -263,15 +284,22 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "Faaliyet Alanı (Tätigkeitsbereich)",
           paragraphs: [
-            "Semra Kalkan – KALKAN PARTNER, Almanya merkezli uluslararası odaklı bir hizmet ve süreç koordinasyon işletmesidir.",
-            "Hizmet yelpazesi özellikle uluslararası personel ve aday koordinasyonu, taşınma ve yerleşim organizasyonu, idari kurum ve belge koordinasyonu, çeviri ve iletişim hizmetleri, uluslararası iş girişimlerine destek, sağlık turizmi koordinasyonu, dijital ve yapay zekâ destekli çözümler, eğitim ve aile hizmetleri ile operasyonel restoran ve mutfak çözümlerini kapsar.",
+            "Semra Kalkan – KALKAN PARTNER, Almanya merkezli uluslararası odaklı bir hizmet ve süreç koordinasyon işletmesidir (Einzelunternehmen).",
+            "Hizmet yelpazesi; uluslararası işe alım ve personel koordinasyonu, ofis ve başvuru dosyası hizmetleri, taşınma ve yerleşim organizasyonu, resmî işlemler ve belge koordinasyonu, çeviri ve iletişim koordinasyonu, şirket kurulumu ve pazara giriş organizasyonu, sağlık turizmi koordinasyonu, dijital ve yapay zekâ destekli süreç çözümleri, aile ve eğitim hizmetleri ile dijital gastronomi, menü, mutfak konsepti ve ekipman tedarik hazırlığı hizmetlerini kapsar.",
           ],
         },
         {
           heading: "Hizmet Kapsamı ve Hukuki Sınırlar",
           paragraphs: [
-            "Sunulan hizmetler, üstlenilen göreve bağlı olarak organizasyonel, iletişimsel, araştırma ve koordinasyon faaliyetlerinden oluşur.",
-            "KALKAN PARTNER; Alman Hukuki Hizmetler Yasası (RDG) kapsamında hukuki danışmanlık, vergi danışmanlığı, tıbbi teşhis veya tedavi, personel kiralama (Arbeitnehmerüberlassung) ya da § 34c GewO kapsamında izin gerektiren emlak aracılığı sunmaz. Özel yasal izin veya mesleki yetki gerektiren faaliyetler yalnızca bağımsız ve ilgili alanda yetkili profesyoneller veya kuruluşlar tarafından yürütülür.",
+            "Sunulan hizmetler, üstlenilen göreve bağlı olarak yalnızca izne tabi olmayan organizasyonel, iletişimsel, araştırma, konsept ve koordinasyon faaliyetlerinden oluşur.",
+            "KALKAN PARTNER; Alman Hukuki Hizmetler Yasası (RDG) kapsamında hukuki danışmanlık veya hukuki temsil, vergi veya mali denetim danışmanlığı, tıbbi teşhis veya tedavi, §§ 651a vd. BGB kapsamında paket tur operatörlüğü (Reiseveranstalter), personel kiralama (Arbeitnehmerüberlassung / AÜG), § 34c GewO kapsamında izin gerektiren emlak aracılığı, kendi namına mutfak ekipmanı ticareti/depolaması ya da mimari, inşaat veya zanaatkârlık kapsamındaki teknik montaj faaliyetleri yürütmez. Özel yasal izin veya mesleki yetki gerektiren faaliyetler yalnızca bağımsız ve ilgili alanda yetkili profesyoneller veya kuruluşlar tarafından gerçekleştirilir.",
+          ],
+        },
+        {
+          heading: "İçerik ve Harici Bağlantı Sorumluluğu",
+          paragraphs: [
+            "Web sitemizdeki kendi içeriklerimizden genel kanunlar çerçevesinde sorumluyuz. Ancak genel bilgilendirme ve rehber yazılarının eksiksizliği veya bağlayıcılığı konusunda garanti verilmez; bağlayıcı taahhütler yalnızca bireysel yazılı sözleşmelerle doğar.",
+            "Sitemizdeki üçüncü taraf bağlantıları yalnızca harici yönlendirmedir; bu sitelerin içeriklerinden her zaman ilgili site işletmecisi sorumludur.",
           ],
         },
         {
@@ -291,7 +319,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
     privacy: {
       seoTitle: "Gizlilik ve Kişisel Verilerin Korunması Beyanı | KALKAN PARTNER",
       seoDescription:
-        "DSGVO (GDPR) uyumlu gizlilik beyanı: Vercel barındırma ve ABD veri aktarımı, saklama süreleri, sağlık turizmi özel nitelikli veri rızası (Madde 9) ve veri sahibi hakları.",
+        "DSGVO (GDPR) uyumlu gizlilik beyanı: Vercel barındırma ve ABD veri aktarımı, e-posta iletimi, saklama süreleri, sağlık turizmi rızası (Madde 9) ve veri sahibi hakları.",
       badge: "DSGVO · GİZLİLİK BEYANI",
       title: "Gizlilik ve Kişisel Verilerin Korunması Beyanı",
       subtitle:
@@ -319,7 +347,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           heading: "3. İletişim Formu, E-posta İletişimi ve Saklama Süreleri",
           paragraphs: [
             "İletişim formu veya e-posta yoluyla bize ulaştığınızda paylaştığınız veriler (müşteri tipi, departman, ülke, ad soyad, e-posta, opsiyonel telefon ve mesaj) sözleşme öncesi işlemler veya sözleşmenin ifası (DSGVO Madde 6/1-b) ve genel sorularda meşru menfaat (Madde 6/1-f) temelinde işlenir.",
-            "Form iletilerinin teknik gönderimi için doğrudan kurumsal e-posta kutumuzun şifreli SMTP altyapısı veya işlem e-posta sağlayıcısı Resend Inc., 2261 Market Street #4818, San Francisco, CA 94114, ABD (DSGVO Madde 28 DPA, EU-US DPF ve SCC güvenceleriyle) kullanılır. Müşteri form talepleri harici bir web veritabanında saklanmaz; doğrudan kurumsal e-posta kutumuza iletilir.",
+            "Form iletilerinin teknik gönderimi için Almanya merkezli kurumsal e-posta sağlayıcımızın şifreli SMTP sunucusu (ör. STRATO AG, Berlin; DSGVO Madde 28 DPA/AVV kapsamında) veya opsiyonel olarak işlem e-posta sağlayıcısı Resend Inc., 2261 Market Street #4818, San Francisco, CA 94114, ABD (DSGVO Madde 28 DPA, EU-US DPF ve SCC güvenceleriyle) kullanılır. Müşteri form talepleri harici bir web veritabanında saklanmaz; doğrudan kurumsal e-posta kutumuza iletilir.",
             "Saklama Süresi: Talebiniz sonuçlandığında ve saklama amacı ortadan kalktığında verileriniz silinir; ticari ve vergisel yazışmalarda Alman mevzuatındaki zorunlu saklama süreleri (6 yıl – § 257 HGB; 10 yıl – § 147 AO) saklıdır.",
           ],
         },
@@ -334,14 +362,15 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "5. İşe Alım & Personel Kapsamındaki Aday Verileri (DSGVO Madde 6/1-b, § 26 BDSG)",
           paragraphs: [
-            "İşe Alım & Personel departmanımıza başvuran adayların mesleki nitelik, dil ve iletişim bilgileri uygun iş fırsatlarının değerlendirilmesi ve aday onayı/talebi doğrultusunda Almanya'daki işverenlerle paylaşılması amacıyla işlenir.",
-            "Saklama Süresi: İşe yerleştirme gerçekleşmezse aday verileri sürecin tamamlanmasından itibaren en geç 6 ay içinde silinir (aday havuzunda daha uzun saklama için açık rıza verilmemişse).",
+            "İşe Alım & Personel departmanımıza başvuran adayların mesleki nitelik, dil ve iletişim bilgileri uygun iş fırsatlarının değerlendirilmesi ve aday onayı/talebi doğrultusunda Almanya'daki işverenlerle paylaşılması amacıyla işlenir (DSGVO Madde 6/1-b, § 26 BDSG).",
+            "Saklama Süresi: İşe yerleştirme gerçekleşmezse aday verileri sürecin tamamlanmasından itibaren en geç 6 ay içinde silinir (aday havuzunda daha uzun saklama için DSGVO Madde 6/1-a kapsamında açık rıza verilmemişse).",
           ],
         },
         {
-          heading: "6. Harici WhatsApp ve Telegram Bağlantıları",
+          heading: "6. Harici Mesajlaşma ve Sosyal Medya Bağlantıları",
           paragraphs: [
-            "Sitemizde WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.) ve Telegram (Telegram FZ-LLC) için yalnızca harici bağlantılar (link) yer alır. Sayfayı ziyaret etmenizle bu platformlara hiçbir veri gitmez; veri aktarımı yalnızca ilgili butona kendi isteğinizle tıkladığınızda başlar.",
+            "Sitemizde WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC) ile aktif edildiği takdirde Instagram, LinkedIn, Facebook, YouTube ve TikTok hesaplarımıza yalnızca doğrudan harici bağlantılar yer alır; gömülü sosyal medya eklentisi veya izleme pikseli kullanılmaz.",
+            "Sayfalarımızı ziyaret etmenizle bu platformlara hiçbir veri gönderilmez; veri aktarımı yalnızca ilgili bağlantıya kendi isteğinizle tıkladığınızda başlar ve ilgili platformun gizlilik kuralları geçerli olur (DSGVO Madde 6/1-a veya 6/1-b).",
           ],
         },
         {
@@ -358,11 +387,18 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "9. Rızayı Geri Alma, Veri Sahibi Hakları ve Yetkili Denetim Makamı",
+          heading: "9. Rızayı Geri Alma, Veri Sahibi Hakları, İtiraz Hakkı (Madde 21) ve Denetim Makamı",
           paragraphs: [
             "Rızanın Geri Alınması (Madde 7/3 DSGVO): Verdiğiniz açık rızayı istediğiniz zaman geleceğe etkili olmak üzere (ör. kontakt@kalkanpartner.de adresine e-posta göndererek) geri çekebilirsiniz.",
-            "Haklarınız: DSGVO uyarınca erişim (Madde 15), düzeltme (Madde 16), silme (Madde 17), kısıtlama (Madde 18), veri taşınabilirliği (Madde 20) ve itiraz (Madde 21) haklarına sahipsiniz.",
+            "Haklarınız: DSGVO uyarınca erişim (Madde 15), düzeltme (Madde 16), silme (Madde 17), kısıtlama (Madde 18) ve veri taşınabilirliği (Madde 20) haklarına sahipsiniz.",
+            "DSGVO Madde 21 Uyarınca Özel İtiraz Hakkı: Kişisel verilerinizi Madde 6/1-f kapsamındaki meşru menfaatimiz doğrultusunda işlediğimiz durumlarda, özel durumunuzdan kaynaklanan gerekçelerle her zaman bu işlemeye itiraz etme hakkına sahipsiniz.",
             "Yetkili Denetim Makamı (Madde 77 DSGVO): Baden-Württemberg eyaletindeki işletme merkezimiz için yetkili veri koruma denetim makamı: Der Landesbeauftragte für Datenschutz und Informationsfreiheit Baden-Württemberg (LfDI BW), Lautenschlagerstraße 20, 70173 Stuttgart, Almanya (https://www.baden-wuerttemberg.datenschutz.de).",
+          ],
+        },
+        {
+          heading: "10. Güncelleme Tarihi",
+          paragraphs: [
+            "Güncelleme: Kasım 2026. Yasal düzenlemeler veya dijital hizmetlerimizdeki değişiklikler doğrultusunda bu beyan güncellenir.",
           ],
         },
       ],
@@ -380,9 +416,10 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
       showContactBlock: false,
       sections: [
         {
-          heading: "§ 1 Kapsam ve Hizmet Sağlayıcı",
+          heading: "§ 1 Kapsam ve Sözleşme Tarafı",
           paragraphs: [
-            "İşbu Genel Hizmet Şartları, Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Almanya ile müşterileri (hem § 14 BGB kapsamındaki ticari işletmeler hem de § 13 BGB kapsamındaki tüketiciler) arasındaki tüm organizasyon, iletişim, araştırma ve süreç koordinasyonu sözleşmelerine uygulanır.",
+            "İşbu Genel Hizmet Şartları, Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Almanya ile müşterileri arasındaki tüm organizasyon, iletişim, araştırma, konsept ve süreç koordinasyonu sözleşmelerine uygulanır.",
+            "Hizmetlerimiz hem § 14 BGB kapsamındaki ticari işletmelere (B2B) hem de § 13 BGB kapsamındaki tüketicilere (B2C) yöneliktir. Karşı tarafın farklı genel işlem şartları, KALKAN PARTNER tarafından yazılı olarak açıkça kabul edilmedikçe geçerli değildir.",
           ],
         },
         {
@@ -391,45 +428,58 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
             "KALKAN PARTNER, bireysel teklifte kararlaştırılan kapsamda hizmet sözleşmesi (§§ 611 vd. BGB) niteliğinde koordinasyon ve organizasyon desteği sunar; resmî makam kararı, vize, iş veya tıbbi tedavi sonucu taahhüt edilmez.",
           ],
           bullets: [
-            "Hukuki danışmanlık (RDG) ve vergi danışmanlığı sunulmaz",
+            "Hukuki danışmanlık/temsil (RDG) ile vergi veya denetim danışmanlığı sunulmaz",
             "Tıbbi teşhis, tedavi veya iyileşme garantisi verilmez; tedavi sözleşmesi yalnızca ilgili yetkili hastaneyle yapılır",
-            "Personel kiralama (Arbeitnehmerüberlassung) ve § 34c GewO kapsamında emlak komisyonculuğu yapılmaz",
-            "Ruhsat gerektiren mimari, statik, elektrik, gaz, yangın ve havalandırma mühendislik projeleri üstlenilmez",
+            "§§ 651a vd. BGB kapsamında paket tur operatörlüğü (Reiseveranstalter) yapılmaz",
+            "Personel kiralama (AÜG) ve § 34c GewO kapsamında emlak komisyonculuğu yapılmaz",
+            "Kendi namına mutfak ekipmanı ticareti veya depolaması yapılmaz; alım sözleşmeleri doğrudan müşteri ile tedarikçi arasında kurulur",
+            "Ruhsat gerektiren mimari, statik, elektrik, gaz, yangın ve havalandırma mühendislik projeleri ile zanaatkârlık kapsamındaki montaj işleri üstlenilmez",
           ],
         },
         {
           heading: "§ 3 İşe Alım ve Sağlık Turizmi Özel Hükümleri",
           paragraphs: [
-            "İşe Alım & Personel: İş sözleşmeleri doğrudan işveren ile çalışan arasında imzalanır. İş arayan adaylardan mevzuata aykırı işe yerleştirme ücreti talep edilmez; personel koordinasyonu hizmet bedeli ilgili işverenle yapılan ayrı yazılı sözleşmeye tabidir.",
+            "İşe Alım & Personel: İş sözleşmeleri doğrudan işveren ile çalışan arasında imzalanır. İş arayan adaylardan Alman mevzuatına (§§ 296 vd. SGB III) aykırı işe yerleştirme ücreti talep edilmez; personel koordinasyonu hizmet bedeli ilgili işverenle yapılan ayrı yazılı sözleşmeye tabidir.",
             "Sağlık Turizmi Koordinasyonu: KALKAN PARTNER yalnızca Türkiye'deki yetkili sağlık kuruluşlarıyla iletişim, tercüme ve seyahat koordinasyonu sağlar. Tıbbi aydınlatma ve tedaviden münhasıran ilgili sağlık kuruluşu sorumludur. KALKAN PARTNER bu hizmet karşılığında müşteriden kararlaştırılan koordinasyon ücreti veya yetkili partner kuruluştan aracılık/hizmet bedeli alabilir.",
           ],
         },
         {
-          heading: "§ 4 Sözleşmenin Kurulması, Ücret ve Ödeme",
+          heading: "§ 4 Sözleşmenin Kurulması ve İş Birliği Yükümlülükleri",
           paragraphs: [
-            "Web sitesindeki bilgiler bağlayıcı icap değildir; sözleşme KALKAN PARTNER'in yazılı/e-posta teklifinin müşteri tarafından onaylanmasıyla kurulur.",
-            "Bireysel teklifte belirtilen ücret geçerlidir. Aksi belirtilmedikçe faturalar tebliğden itibaren 14 gün içinde kesintisiz ödenir.",
+            "Web sitesindeki bilgiler bağlayıcı icap değildir; sözleşme KALKAN PARTNER'in yazılı/e-posta (text-form) teklifinin müşteri tarafından onaylanmasıyla kurulur.",
+            "Müşteri, hizmetin ifası için gerekli doğru bilgi ve belgeleri zamanında sağlamakla ve resmî ya da sözleşmesel süreleri kendi sorumluluğunda takip etmekle yükümlüdür.",
           ],
         },
         {
-          heading: "§ 5 Sorumluluk Sınırı (§ 309 Nr. 7 BGB)",
+          heading: "§ 5 Ücretlendirme ve Ödeme Koşulları",
+          paragraphs: [
+            "Bireysel teklifte belirtilen ücret geçerlidir. Aksi belirtilmedikçe tüketicilere (B2C) sunulan fiyatlar Euro cinsinden toplam bedeldir; ticari müşterilerde (B2B) uygulanabildiği ölçüde yasal KDV ayrıca eklenir.",
+            "Teklifte farklı bir vade kararlaştırılmadıkça faturalar tebliğden itibaren 14 gün içinde kesintisiz olarak ödenir.",
+          ],
+        },
+        {
+          heading: "§ 6 Sorumluluk Sınırı (§ 309 Nr. 7 BGB)",
           paragraphs: [
             "KALKAN PARTNER; kasıt, ağır ihmal ve yaşam, beden veya sağlığın kusurlu ihlalinden doğan zararlarda sınırsız sorumludur.",
-            "Temel sözleşme yükümlülüklerinin (Kardinalpflichten) hafif ihmalle ihlalinde sorumluluk, sözleşme kurulurken öngörülebilir ve sözleşmeye özgü tipik zararla sınırlıdır; bunun dışında hafif ihmal sorumluluğu hariç tutulmuştur. Müşterinin doğrudan sözleşme kurduğu bağımsız üçüncü kişilerin (işveren, ev sahibi, klinik, avukat, mühendis vb.) edimlerinden KALKAN PARTNER sorumlu değildir.",
+            "Temel sözleşme yükümlülüklerinin (Kardinalpflichten) hafif ihmalle ihlalinde sorumluluk, sözleşme kurulurken öngörülebilir ve sözleşmeye özgü tipik zararla sınırlıdır; bunun dışında hafif ihmal sorumluluğu hariç tutulmuştur.",
+            "Müşterinin doğrudan sözleşme kurduğu bağımsız üçüncü kişilerin (işveren, ev sahibi, resmî makam, klinik, avukat, tedarikçi vb.) edimlerinden KALKAN PARTNER sorumlu değildir.",
           ],
         },
         {
-          heading: "§ 6 Uygulanacak Hukuk, Yetkili Mahkeme ve Dil Önceliği",
+          heading: "§ 7 Uygulanacak Hukuk, Yetkili Mahkeme ve Dil Önceliği",
           paragraphs: [
-            "Alman Hukuku uygulanır; tüketicilerin mutad mesken hukukundaki emredici koruma hükümleri (Roma I Tüzüğü Madde 6/2) saklıdır. Tacirler (B2B) ile uyuşmazlıklarda KALKAN PARTNER merkez mahkemeleri yetkilidir. Sözleşmenin bağlayıcı dili Almancadır.",
+            "BM Satım Hukuku (CISG) hariç olmak üzere Alman Hukuku uygulanır. Tüketiciler açısından bu hukuk seçimi, tüketicinin mutad mesken ülkesindeki emredici tüketici koruma hükümlerinin sağladığı korumayı ortadan kaldırmaz (Roma I Tüzüğü Madde 6/2).",
+            "Müşterinin tacir (B2B) veya kamu tüzel kişisi olması halinde doğacak uyuşmazlıklarda KALKAN PARTNER merkez mahkemeleri münhasıran yetkilidir.",
+            "Bağlayıcı sözleşme ve hukuk dili Almancadır. Türkçe ve İngilizce çeviriler yalnızca bilgilendirme amaçlıdır; çelişki halinde Almanca metin geçerlidir.",
           ],
         },
         {
           heading: "Tüketiciler İçin Cayma Hakkı Bildirimi (Widerrufsbelehrung)",
           paragraphs: [
-            "Cayma Hakkı: Tüketici (§ 13 BGB) olarak mesafeli sözleşmelerde 14 gün içinde herhangi bir gerekçe göstermeksizin bu sözleşmeden cayma hakkına sahipsiniz. Cayma süresi sözleşmenin kurulduğu günden itibaren 14 gündür.",
-            "Cayma hakkınızı kullanmak için bize (Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Deutschland, Tel: +49 152 04481954, E-posta: kontakt@kalkanpartner.de) açık bir beyanla (ör. mektup veya e-posta ile) kararınızı bildirmeniz gerekir. Aşağıdaki örnek cayma formunu kullanabilirsiniz ancak zorunlu değildir; sürenin korunması için bildirimin süre dolmadan gönderilmesi yeterlidir.",
-            "Caymanın Sonuçları: Sözleşmeden caymanız halinde sizden aldığımız tüm ödemeleri, cayma bildiriminizin bize ulaştığı günden itibaren en geç 14 gün içinde aynı ödeme aracıyla ve masrafsız olarak iade ederiz.",
+            "Tüketiciler (§ 13 BGB), iş yeri dışında veya mesafeli (§ 312c BGB) kurulan sözleşmelerde aşağıdaki yasal bilgilendirme uyarınca cayma hakkına sahiptir:",
+            "Cayma Hakkı: Bu sözleşmeden 14 gün içinde herhangi bir gerekçe göstermeksizin cayma hakkına sahipsiniz. Cayma süresi sözleşmenin kurulduğu günden itibaren 14 gündür.",
+            "Cayma hakkınızı kullanmak için bize (Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Deutschland, Tel: +49 152 04481954, E-posta: kontakt@kalkanpartner.de) açık bir beyanla (ör. posta mektubu veya e-posta) kararınızı bildirmeniz gerekir. Aşağıdaki örnek cayma formunu kullanabilirsiniz ancak zorunlu değildir; sürenin korunması için bildirimin süre dolmadan gönderilmesi yeterlidir.",
+            "Caymanın Sonuçları: Sözleşmeden caymanız halinde sizden aldığımız tüm ödemeleri, cayma bildiriminizin bize ulaştığı günden itibaren gecikmeksizin ve en geç 14 gün içinde aynı ödeme aracıyla iade ederiz; bu iade nedeniyle size hiçbir ek ücret yansıtılmaz.",
             "Değer Tazmini ve Cayma Hakkının Erken Sona Ermesi (§ 357a Abs. 2, § 356 Abs. 4 BGB): Hizmet ifasına cayma süresi dolmadan başlanmasını açıkça talep ettiyseniz, cayma bildiriminize kadar ifa edilen hizmet kısmıyla orantılı makul bir bedel (Wertersatz) ödemeniz gerekir. Ayrıca hizmete başlamadan önce açık onay vermeniz ve sözleşmenin tarafımızca tamamen ifa edilmesiyle cayma hakkınızı kaybedeceğinizi onaylamanız halinde, hizmet tamamen ifa edildiğinde cayma hakkınız sona erer.",
           ],
         },
@@ -447,6 +497,10 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
             "Tüketicinin imzası (yalnızca kâğıt üzerinde bildirimde):",
             "Tarih: — (*) Uygun olmayanı çiziniz.",
           ],
+        },
+        {
+          heading: "Yürürlük Tarihi",
+          paragraphs: ["Güncelleme: Kasım 2026."],
         },
       ],
     },
@@ -482,15 +536,22 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "Scope of Business Activities",
           paragraphs: [
-            "Semra Kalkan – KALKAN PARTNER is an internationally oriented business service and coordination firm based in Germany.",
-            "Our portfolio comprises international recruitment and candidate coordination, relocation and settlement organization, administrative and document coordination, translation and communication services, cross-border business setup support, medical tourism coordination, digital and AI-assisted solutions, family and education coordination, as well as operational restaurant and commercial kitchen solutions.",
+            "Semra Kalkan – KALKAN PARTNER is an internationally oriented business service and coordination firm (sole proprietorship / Einzelunternehmen) based in Germany.",
+            "Our portfolio comprises international recruitment and candidate coordination, office and application-file preparation services, relocation and settlement organization, administrative and document coordination, translation and communication coordination, cross-border business setup support, medical tourism coordination, digital services and AI-assisted workflow solutions, family and education coordination, as well as digital restaurant, menu, and commercial kitchen concept planning including procurement preparation.",
           ],
         },
         {
           heading: "Scope Notice & Regulatory Boundaries",
           paragraphs: [
-            "Depending on the assignment, our services consist of organizational, communicative, research, and coordinating activities.",
-            "KALKAN PARTNER does not provide legal advice under the German Legal Services Act (RDG), tax advisory, medical diagnosis or treatment, temporary agency work (Arbeitnehmerüberlassung), or licensed real-estate brokerage under § 34c GewO. Regulated activities are performed exclusively by independent, duly licensed professionals or authorized institutions.",
+            "Depending on the assignment, our services consist exclusively of non-regulated organizational, communicative, research, conceptual, and coordinating activities.",
+            "KALKAN PARTNER does not provide legal advice or legal representation under the German Legal Services Act (RDG), tax advisory or statutory auditing, medical diagnosis or treatment, package tour operation (§§ 651a et seq. BGB), temporary agency work (Arbeitnehmerüberlassung / AÜG), licensed real-estate brokerage under § 34c GewO, own-account goods trading or warehousing of kitchen equipment, or statutory architectural, structural, engineering, or skilled-trade installation work. Activities requiring a statutory license or professional admission are performed exclusively by independent, duly licensed professionals or authorized institutions.",
+          ],
+        },
+        {
+          heading: "Liability for Content & External Links",
+          paragraphs: [
+            "As a service provider, we are responsible for our own content on these pages under general German law. However, we assume no liability for the completeness or binding nature of general informational guides; binding obligations arise strictly from individual written agreements.",
+            "Our website contains plain outbound links to external third-party websites over whose content we have no control. The respective provider or operator is always solely responsible for linked pages.",
           ],
         },
         {
@@ -510,7 +571,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
     privacy: {
       seoTitle: "Privacy Policy | Semra Kalkan – KALKAN PARTNER",
       seoDescription:
-        "GDPR (DSGVO) Privacy Policy covering Vercel Inc. hosting & EU-US Data Privacy Framework, retention periods, Art. 9 medical tourism explicit consent, and LfDI Baden-Württemberg.",
+        "GDPR (DSGVO) Privacy Policy covering Vercel Inc. hosting & EU-US Data Privacy Framework, email dispatch, retention periods, Art. 9 medical tourism consent, and LfDI Baden-Württemberg.",
       badge: "GDPR / DSGVO · PRIVACY POLICY",
       title: "Privacy Policy",
       subtitle:
@@ -538,7 +599,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           heading: "3. Contact Form, Email Dispatch & Retention Periods",
           paragraphs: [
             "When you contact us via our website form or email, we process your details (client type, selected department, country, full name, email, optional phone number, and message) pursuant to Art. 6(1)(b) GDPR (pre-contractual/contractual steps) or Art. 6(1)(f) GDPR (legitimate interest in answering inquiries).",
-            "For technical email dispatch of contact form submissions, we use either the encrypted SMTP server of our business mailbox or the transactional email provider Resend Inc., 2261 Market Street #4818, San Francisco, CA 94114, USA (governed by an Art. 28 GDPR DPA, EU–US Data Privacy Framework, and SCCs under Art. 45, 46 GDPR). Visitor form submissions are not stored in any website database; they are delivered directly via email to our business inbox.",
+            "For technical email dispatch and business mail communication, we use the encrypted SMTP infrastructure of our German business email provider (e.g., STRATO AG, Berlin, under an Art. 28 GDPR DPA) or optionally the transactional email service Resend Inc., 2261 Market Street #4818, San Francisco, CA 94114, USA (governed by an Art. 28 GDPR DPA, EU–US DPF, and SCCs under Art. 45, 46 GDPR). Visitor form submissions are not stored in any external website database; they are delivered directly to our business inbox.",
             "Retention Period: Inquiry data is deleted once processing is complete unless statutory commercial or tax retention periods apply (6 years under § 257 HGB; 10 years under § 147 AO).",
           ],
         },
@@ -553,20 +614,22 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "5. Recruitment Candidate Data (Art. 6(1)(b) GDPR, § 26 BDSG)",
           paragraphs: [
-            "Candidate details submitted for Recruitment are processed to assess suitable roles and present profiles to prospective employers in Germany in alignment with the candidate's request. Unplaced candidate records are deleted within 6 months after conclusion of the process unless explicit consent for longer retention is granted.",
+            "Candidate details submitted for Recruitment are processed to assess suitable roles and present structured profiles to prospective employers in Germany strictly in alignment with the candidate's request (Art. 6(1)(b) GDPR, § 26 BDSG).",
+            "Retention Period: Unplaced candidate records are deleted within 6 months after conclusion of the respective process unless explicit consent for longer talent-pool retention is granted (Art. 6(1)(a) GDPR).",
           ],
         },
         {
-          heading: "6. External Links to WhatsApp & Telegram",
+          heading: "6. External Links to Messengers & Social Networks",
           paragraphs: [
-            "Our website includes plain outbound links to WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.) and Telegram (Telegram FZ-LLC). Simply visiting our pages transfers no data to these providers; data transmission occurs only if you actively click the respective link.",
+            "Our website includes plain outbound links to WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC), and – where activated – our business profiles on Instagram, LinkedIn, Facebook, YouTube, and TikTok. No embedded social plugins or tracking pixels are used.",
+            "Simply visiting our pages transfers no data to these platforms; data transmission occurs only if you actively click the respective link, at which point the respective provider's privacy policy applies (Art. 6(1)(a) or (b) GDPR).",
           ],
         },
         {
           heading: "7. Self-Hosted Fonts, Cookies & Admin Session (§ 25(2) TDDDG)",
           paragraphs: [
             "Web fonts are self-hosted on our server; no connection to Google Fonts servers occurs.",
-            "We use no tracking, analytics, or advertising cookies. Only a strictly necessary signed HttpOnly session cookie (max. 12 hours, § 25(2) No. 2 TDDDG) is set when an administrator logs into /admin.",
+            "We use no tracking, analytics, or advertising cookies. Only a strictly necessary signed HttpOnly session cookie (max. 12 hours, § 25(2) No. 2 TDDDG and Art. 6(1)(f) GDPR) is set when an administrator logs into /admin.",
           ],
         },
         {
@@ -576,11 +639,18 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "9. Withdrawal of Consent, Data Subject Rights & Supervisory Authority",
+          heading: "9. Withdrawal of Consent, Rights, Right to Object (Art. 21) & Supervisory Authority",
           paragraphs: [
             "Withdrawal of Consent (Art. 7(3) GDPR): You may withdraw any consent at any time with future effect (e.g., via email to kontakt@kalkanpartner.de).",
-            "Your Rights: You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), data portability (Art. 20), and objection (Art. 21 GDPR).",
+            "Your Rights: You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), and data portability (Art. 20 GDPR).",
+            "Right to Object (Art. 21 GDPR): Where we process personal data based on our legitimate interests pursuant to Art. 6(1)(f) GDPR, you have the right to object at any time on grounds relating to your particular situation. We will then cease processing unless compelling legitimate grounds prevail.",
             "Competent Supervisory Authority (Art. 77 GDPR): For our registered seat in Baden-Württemberg: Der Landesbeauftragte für Datenschutz und Informationsfreiheit Baden-Württemberg (LfDI BW), Lautenschlagerstraße 20, 70173 Stuttgart, Germany (https://www.baden-wuerttemberg.datenschutz.de).",
+          ],
+        },
+        {
+          heading: "10. Last Updated",
+          paragraphs: [
+            "Last Updated: November 2026. This Privacy Policy is updated whenever legal requirements or our digital services change.",
           ],
         },
       ],
@@ -600,7 +670,8 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "§ 1 Scope & Contracting Party",
           paragraphs: [
-            "These General Terms and Conditions govern all contracts for organizational, communicative, research, and coordination services between Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Germany, and business clients (§ 14 BGB) as well as consumers (§ 13 BGB).",
+            "These General Terms and Conditions govern all contracts for organizational, communicative, research, conceptual, and coordination services between Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Germany, and its clients.",
+            "Our services address both business clients (§ 14 BGB / B2B) and consumers (§ 13 BGB / B2C). Conflicting business terms of a commercial client shall not apply unless expressly accepted in text form by KALKAN PARTNER.",
           ],
         },
         {
@@ -609,44 +680,58 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
             "KALKAN PARTNER provides service-coordination support (§§ 611 et seq. BGB) as specified in the individual proposal without guaranteeing official approvals, visas, employment, or clinical outcomes.",
           ],
           bullets: [
-            "No legal advice (German RDG) or tax advisory",
+            "No legal advice or representation (German RDG) and no tax advisory or auditing",
             "No medical diagnosis, treatment, or clinical guarantees; medical contracts exist solely with authorized hospitals",
-            "No temporary agency work (Arbeitnehmerüberlassung) and no licensed real-estate brokerage (§ 34c GewO)",
-            "No statutory architectural, structural, electrical, gas, fire, or ventilation engineering plans",
+            "No package tour operation under §§ 651a et seq. BGB",
+            "No temporary agency work (AÜG) and no licensed real-estate brokerage (§ 34c GewO)",
+            "No own-account goods trading or warehousing; purchase contracts for kitchen equipment are concluded directly between client and supplier",
+            "No statutory architectural, structural, electrical, gas, fire, or ventilation engineering plans or skilled-trade installation work",
           ],
         },
         {
           heading: "§ 3 Special Terms for Recruitment & Medical Tourism",
           paragraphs: [
-            "Recruitment: Employment contracts are concluded directly between employer and employee. No unlawful placement fee is charged to job-seeking candidates; recruitment coordination fees are governed by separate written agreements with the commissioning party (typically the employer).",
+            "Recruitment: Employment contracts are concluded directly between employer and employee. In compliance with statutory German rules (§§ 296 et seq. SGB III), no unlawful placement fee is charged to job-seeking candidates; recruitment coordination fees are governed by separate written agreements with the commissioning party (typically the employer).",
             "Medical Tourism Coordination: KALKAN PARTNER coordinates communication, translation, and travel with authorized healthcare institutions in Türkiye. Medical care and liability rest solely with the treating hospital. KALKAN PARTNER may receive either an agreed client coordination fee or a referral/service fee from the authorized partner institution.",
           ],
         },
         {
-          heading: "§ 4 Contract Formation, Fees & Payment",
+          heading: "§ 4 Contract Formation & Client Cooperation",
           paragraphs: [
-            "Website descriptions are non-binding invitations; a contract is formed upon acceptance of an individual text-form proposal. Unless agreed otherwise, invoices are payable without deduction within 14 days.",
+            "Website descriptions are non-binding invitations; a contract is formed only upon acceptance of an individual proposal issued by KALKAN PARTNER in text form (e.g., via email).",
+            "The client shall provide all truthful information and documents required for service performance in good time and remains jointly responsible for observing statutory or contractual deadlines.",
           ],
         },
         {
-          heading: "§ 5 Liability (§ 309 No. 7 BGB)",
+          heading: "§ 5 Fees & Payment Terms",
+          paragraphs: [
+            "Fees agreed in the individual proposal apply. Unless stated otherwise, prices quoted to consumers (B2C) are total prices in euros; prices quoted to business clients (B2B) are subject to statutory VAT where applicable.",
+            "Unless agreed otherwise in the individual offer, invoices are due without deduction within 14 days of receipt.",
+          ],
+        },
+        {
+          heading: "§ 6 Liability (§ 309 No. 7 BGB)",
           paragraphs: [
             "KALKAN PARTNER is liable without limitation for intent, gross negligence, and culpable injury to life, body, or health.",
-            "In cases of slight negligence, KALKAN PARTNER is liable only for breaches of essential contractual obligations (cardinal duties), limited to foreseeable, contract-typical damages. Otherwise, liability for slight negligence and for independent third-party providers is excluded.",
+            "In cases of slight negligence, KALKAN PARTNER is liable only for breaches of essential contractual obligations (cardinal duties), limited to foreseeable, contract-typical damages. Otherwise, liability for slight negligence is excluded.",
+            "KALKAN PARTNER is not liable for services, work results, or breaches by independent third parties (e.g., employers, landlords, authorities, attorneys, tax advisers, technical planners, suppliers, or hospitals) with whom the client concludes direct contracts.",
           ],
         },
         {
-          heading: "§ 6 Governing Law, Jurisdiction & Language",
+          heading: "§ 7 Governing Law, Jurisdiction & Language",
           paragraphs: [
-            "German law applies, without prejudice to mandatory consumer protection provisions of the consumer's country of habitual residence (Art. 6(2) Rome I Regulation). Exclusive jurisdiction for merchants (B2B) is the business seat of KALKAN PARTNER. The German text prevails.",
+            "The laws of the Federal Republic of Germany apply, excluding the UN Convention on Contracts for the International Sale of Goods (CISG). For consumers, this choice of law does not deprive them of mandatory consumer protections under the law of their country of habitual residence (Art. 6(2) Rome I Regulation).",
+            "Where the client is a merchant, legal entity under public law, or special public fund, exclusive jurisdiction for all disputes rests with the business seat of KALKAN PARTNER.",
+            "The binding contractual and legal language is German. Turkish and English translations are provided solely for ease of understanding; in case of doubt, the German version prevails.",
           ],
         },
         {
           heading: "Right of Withdrawal for Consumers (Services)",
           paragraphs: [
-            "Right of Withdrawal: If you are a consumer (§ 13 BGB), you have the right to withdraw from a distance or off-premises contract within fourteen (14) days without giving any reason. The 14-day period begins on the day of contract conclusion.",
-            "To exercise your right of withdrawal, you must inform us (Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Germany, Phone: +49 152 04481954, Email: kontakt@kalkanpartner.de) by means of a clear statement (e.g. a letter sent by post or email) of your decision to withdraw. You may use the attached model withdrawal form, though it is not obligatory.",
-            "Effects of Withdrawal: If you withdraw from this contract, we shall reimburse all payments received from you without undue delay and no later than 14 days from the day on which we receive notification of your withdrawal, using the same means of payment.",
+            "Consumers (§ 13 BGB) have a statutory right of withdrawal for off-premises and distance contracts (§ 312c BGB) in accordance with the following instructions:",
+            "Right of Withdrawal: You have the right to withdraw from this contract within fourteen (14) days without giving any reason. The withdrawal period is 14 days from the day of contract conclusion.",
+            "To exercise your right of withdrawal, you must inform us (Semra Kalkan – KALKAN PARTNER, Hauptstraße 192, 79739 Schwörstadt, Germany, Phone: +49 152 04481954, Email: kontakt@kalkanpartner.de) by means of a clear statement (e.g. a letter sent by post or email) of your decision to withdraw. You may use the model withdrawal form below, though it is not obligatory. Sending the notification before the deadline suffices.",
+            "Effects of Withdrawal: If you withdraw from this contract, we shall reimburse all payments received from you without undue delay and no later than 14 days from the day on which we receive notification of your withdrawal, using the same means of payment unless expressly agreed otherwise; in no case will you be charged any fees for this reimbursement.",
             "Proportional Compensation & Premature Expiry (§ 357a(2), § 356(4) BGB): If you requested that services begin during the withdrawal period, you shall pay us a reasonable amount corresponding to the proportion of services already provided up to the time you notify us of your withdrawal compared with the full scope of the contract. Your right of withdrawal expires prematurely once we have fully performed the service if we only began performance after you gave explicit consent and simultaneously acknowledged losing your right of withdrawal upon full performance.",
           ],
         },
@@ -664,6 +749,10 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
             "Signature of consumer(s) (only if notified on paper):",
             "Date: — (*) Delete as appropriate.",
           ],
+        },
+        {
+          heading: "Effective Date",
+          paragraphs: ["Last Updated: November 2026."],
         },
       ],
     },

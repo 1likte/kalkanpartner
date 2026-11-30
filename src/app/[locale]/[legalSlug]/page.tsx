@@ -40,7 +40,7 @@ export async function generateMetadata({
   const canonicalSlug = LEGAL_SLUGS[locale][docKey];
 
   return {
-    title: doc.seoTitle,
+    title: { absolute: doc.seoTitle },
     description: doc.seoDescription,
     alternates: {
       canonical: `/${locale}/${canonicalSlug}`,
@@ -83,21 +83,26 @@ export default async function LocalizedLegalPage({
     site.supervisoryAuthority,
   ].filter((line) => Boolean(line && line.trim().length > 0));
 
-  const siblingLink =
-    docKey === "imprint"
-      ? {
-          href: `/${locale}/${LEGAL_SLUGS[locale].privacy}`,
-          label: labels.toPrivacy,
-        }
-      : docKey === "privacy"
-        ? {
-            href: `/${locale}/${LEGAL_SLUGS[locale].terms}`,
-            label: labels.toTerms,
-          }
-        : {
-            href: `/${locale}/${LEGAL_SLUGS[locale].imprint}`,
-            label: labels.toImprint,
-          };
+  const localizedCountry =
+    site.country === "Deutschland"
+      ? locale === "tr"
+        ? "Almanya (Deutschland)"
+        : locale === "en"
+          ? "Germany"
+          : "Deutschland"
+      : site.country;
+
+  const siblingLinks = (["imprint", "privacy", "terms"] as LegalDocKey[])
+    .filter((key) => key !== docKey)
+    .map((key) => ({
+      href: `/${locale}/${LEGAL_SLUGS[locale][key]}`,
+      label:
+        key === "imprint"
+          ? labels.toImprint
+          : key === "privacy"
+            ? labels.toPrivacy
+            : labels.toTerms,
+    }));
 
   return (
     <div className="bg-surface">
@@ -145,7 +150,7 @@ export default async function LocalizedLegalPage({
                   </p>
                   <p>{site.streetAddress}</p>
                   <p>{site.postalCodeCity}</p>
-                  <p>{site.country}</p>
+                  <p>{localizedCountry}</p>
                 </div>
 
                 <div className="space-y-1.5 text-muted">
@@ -244,12 +249,17 @@ export default async function LocalizedLegalPage({
               >
                 {labels.backToContact}
               </Link>
-              <Link
-                href={siblingLink.href}
-                className="text-sm font-semibold text-navy hover:text-gold-dark transition-colors"
-              >
-                {siblingLink.label}
-              </Link>
+              <div className="flex flex-wrap items-center gap-5">
+                {siblingLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className="text-sm font-semibold text-navy hover:text-gold-dark transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </div>
