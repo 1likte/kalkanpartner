@@ -115,7 +115,7 @@ export async function POST(request: Request) {
     country.length < 2 ||
     name.length < 2 ||
     !EMAIL_REGEX.test(email) ||
-    message.length < 15 ||
+    message.length < 5 ||
     body.privacyConsent !== true ||
     (isMedical && body.medicalConsent !== true)
   ) {
