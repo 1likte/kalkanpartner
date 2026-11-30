@@ -56,6 +56,12 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
+          heading: "Geltungsbereich für Social-Media-Präsenzen",
+          paragraphs: [
+            "Dieses Impressum gilt gemäß § 5 DDG und § 18 Abs. 2 MStV auch für unsere offiziellen Unternehmenspräsenzen auf Instagram, LinkedIn, Facebook sowie – sofern betrieben – auf TikTok, YouTube und X (ehemals Twitter).",
+          ],
+        },
+        {
           heading: "Urheberrecht",
           paragraphs: [
             "Die durch die Seitenbetreiberin erstellten Inhalte, Texte, Grafiken und Strukturen auf diesen Seiten unterliegen dem deutschen Urheberrecht. Jede Verwertung außerhalb der Grenzen des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung.",
@@ -116,26 +122,38 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "6. Externe Verlinkungen zu Messengern & sozialen Netzwerken",
           paragraphs: [
-            "Auf unserer Website stellen wir ausschließlich reine externe Verlinkungen zu WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC) sowie – sofern aktiv geschaltet – zu unseren Unternehmensprofilen bei Instagram, LinkedIn, Facebook, YouTube und TikTok bereit. Es werden keine eingebetteten Social-Media-Plugins oder Tracking-Pixel eingesetzt.",
+            "Auf unserer Website stellen wir ausschließlich reine externe Verlinkungen zu WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC) sowie – sofern aktiv geschaltet – zu unseren Unternehmensprofilen bei Instagram, LinkedIn, Facebook, YouTube, TikTok und X (ehemals Twitter) bereit. Es werden keine eingebetteten Social-Media-Plugins oder Tracking-Pixel eingesetzt.",
             "Beim bloßen Besuch unserer Website werden keinerlei Daten an diese Plattformen übertragen. Erst wenn Sie aktiv auf den jeweiligen Link klicken, wird eine Verbindung zum Dienst des jeweiligen Anbieters hergestellt und es gelten dessen Datenschutzbestimmungen. Die Nutzung dieser Kanäle erfolgt freiwillig (Art. 6 Abs. 1 lit. a bzw. lit. b DSGVO).",
           ],
         },
         {
-          heading: "7. Lokale Schriftarten, Cookies & Administrationsbereich (§ 25 Abs. 2 TDDDG)",
+          heading: "7. Unsere Social-Media-Präsenzen (Facebook, Instagram, LinkedIn, TikTok, X & YouTube)",
+          paragraphs: [
+            "Wir unterhalten öffentlich zugängliche Unternehmenspräsenzen in sozialen Netzwerken, um mit Kunden, Interessenten, Bewerbern und Geschäftspartnern zu kommunizieren sowie über unsere Koordinations- und Serviceleistungen zu informieren. Rechtsgrundlage ist unser berechtigtes Interesse an einer zeitgemäßen Öffentlichkeitsarbeit und effizienten Kommunikation gemäß Art. 6 Abs. 1 lit. f DSGVO (bei konkreten Anfragen Art. 6 Abs. 1 lit. b DSGVO; sofern Sie gegenüber der Plattform eingewilligt haben, Art. 6 Abs. 1 lit. a DSGVO). Wir weisen darauf hin, dass Nutzerdaten von den Plattformbetreibern regelmäßig zu Marktforschungs- und Werbezwecken verarbeitet und Nutzerprofile (auch geräteübergreifend mittels Cookies) erstellt sowie in Drittländer außerhalb der EU/des EWR übermittelt werden können.",
+            "Gemeinsame Verantwortlichkeit (Art. 26 DSGVO) & Ausübung Ihrer Rechte: Bei Seiten-Statistiken (Page Insights / Analytics) besteht zwischen uns und dem jeweiligen Plattformbetreiber teilweise eine gemeinsame Verantwortlichkeit gemäß Art. 26 DSGVO. Betroffenenrechte (Art. 15–21 DSGVO) können Sie grundsätzlich sowohl gegenüber uns als auch direkt gegenüber dem jeweiligen Plattformanbieter geltend machen; am effektivsten ist jedoch die direkte Anfrage beim Plattformanbieter, da ausschließlich dieser unmittelbaren Zugriff auf die dort gespeicherten Nutzerdaten hat.",
+            "Facebook & Instagram: Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Irland – Gemeinsame Verantwortlichkeit für Seiten-Insights gemäß Art. 26 DSGVO (Page Insights Controller Addendum: https://www.facebook.com/legal/terms/page_controller_addendum). Drittlandübermittlungen in die USA stützen sich auf das EU-US Data Privacy Framework (DPF, Art. 45 DSGVO) sowie EU-Standardvertragsklauseln (Art. 46 DSGVO). Datenschutzerklärungen: https://www.facebook.com/privacy/policy/ und https://privacycenter.instagram.com/policy/.",
+            "LinkedIn: LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, Irland – Gemeinsame Verantwortlichkeit für Page Insights gemäß Art. 26 DSGVO (Joint Controller Addendum: https://legal.linkedin.com/pages-joint-controller-addendum). Datenübermittlungen in die USA erfolgen auf Grundlage des EU-US DPF (Art. 45 DSGVO) sowie von EU-Standardvertragsklauseln (Art. 46 DSGVO). Datenschutzerklärung: https://www.linkedin.com/legal/privacy-policy.",
+            "TikTok (sofern aktiv): TikTok Technology Limited, 10 Earlsfort Terrace, Dublin, D02 T380, Irland – Etwaige Drittlandübermittlungen erfolgen auf Grundlage von EU-Standardvertragsklauseln gemäß Art. 46 DSGVO. Datenschutzerklärung: https://www.tiktok.com/legal/page/eea/privacy-policy/de.",
+            "X / ehemals Twitter (sofern aktiv): Twitter International Unlimited Company, One Cumberland Place, Fenian Street, Dublin 2, D02 AX07, Irland – Datenübermittlungen in Drittländer (insbesondere USA) stützen sich auf EU-Standardvertragsklauseln gemäß Art. 46 DSGVO. Datenschutzerklärung: https://x.com/privacy.",
+            "YouTube (sofern aktiv): Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland – Datenübermittlungen in die USA stützen sich auf das EU-US DPF (Art. 45 DSGVO) sowie EU-Standardvertragsklauseln (Art. 46 DSGVO). Datenschutzerklärung: https://policies.google.com/privacy.",
+          ],
+        },
+        {
+          heading: "8. Lokale Schriftarten, Cookies & Administrationsbereich (§ 25 Abs. 2 TDDDG)",
           paragraphs: [
             "Schriftarten werden lokal von unserem eigenen Server ausgeliefert (selbstgehostete Webfonts); beim Seitenaufruf findet keine Verbindung zu Servern von Google Fonts statt.",
             "Unsere Website setzt keine Analyse-, Tracking- oder Werbe-Cookies ein. Lediglich bei Anmeldung im geschützten Administrationsbereich (/admin) wird ein technisch zwingend erforderliches, kryptografisch signiertes Sitzungs-Cookie (HttpOnly, Speicherdauer max. 12 Stunden) gemäß § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO gespeichert.",
           ],
         },
         {
-          heading: "8. Pflicht zur Bereitstellung von Daten & keine automatisierte Entscheidungsfindung",
+          heading: "9. Pflicht zur Bereitstellung von Daten & keine automatisierte Entscheidungsfindung",
           paragraphs: [
             "Die Bereitstellung Ihrer personenbezogenen Daten ist weder gesetzlich noch vertraglich vorgeschrieben; für die Bearbeitung einer Kontaktanfrage oder den Abschluss eines Koordinationsauftrags sind die als Pflichtfelder gekennzeichneten Basisangaben jedoch erforderlich. Ohne diese Angaben können wir Ihre Anfrage nicht bearbeiten (Art. 13 Abs. 2 lit. e DSGVO).",
             "Eine automatisierte Entscheidungsfindung einschließlich Profiling gemäß Art. 22 DSGVO findet nicht statt.",
           ],
         },
         {
-          heading: "9. Widerrufsrecht, Betroffenenrechte, Widerspruch (Art. 21) & Aufsichtsbehörde",
+          heading: "10. Widerrufsrecht, Betroffenenrechte, Widerspruch (Art. 21) & Aufsichtsbehörde",
           paragraphs: [
             "Widerruf von Einwilligungen (Art. 7 Abs. 3 DSGVO): Eine erteilte Einwilligung können Sie jederzeit formlos (z. B. per E-Mail an kontakt@kalkanpartner.de) mit Wirkung für die Zukunft widerrufen. Die Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung bleibt unberührt.",
             "Betroffenenrechte: Sie haben nach Maßgabe der gesetzlichen Bestimmungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16 DSGVO), Löschung (Art. 17 DSGVO), Einschränkung der Verarbeitung (Art. 18 DSGVO) sowie Datenübertragbarkeit (Art. 20 DSGVO).",
@@ -144,7 +162,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "10. Stand & Aktualität dieser Datenschutzerklärung",
+          heading: "11. Stand & Aktualität dieser Datenschutzerklärung",
           paragraphs: [
             "Stand: November 2026. Bei rechtlichen Änderungen oder Erweiterungen unseres digitalen Angebots wird diese Datenschutzerklärung entsprechend aktualisiert.",
           ],
@@ -309,6 +327,12 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
+          heading: "Sosyal Medya Varlıkları İçin Geçerlilik",
+          paragraphs: [
+            "Bu künye (§ 5 DDG ve § 18 Abs. 2 MStV uyarınca) Instagram, LinkedIn ve Facebook'taki kurumsal profillerimiz ile aktif edildiği takdirde TikTok, YouTube ve X (eski Twitter) hesaplarımız için de geçerlidir.",
+          ],
+        },
+        {
           heading: "Telif Hakkı (Urheberrecht)",
           paragraphs: [
             "Bu sitede işletme tarafından oluşturulan tüm metinler, görseller ve sayfa yapıları Alman telif hukuku koruması altındadır; yazılı izin olmaksızın telif sınırları dışında kullanılamaz.",
@@ -369,25 +393,37 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "6. Harici Mesajlaşma ve Sosyal Medya Bağlantıları",
           paragraphs: [
-            "Sitemizde WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC) ile aktif edildiği takdirde Instagram, LinkedIn, Facebook, YouTube ve TikTok hesaplarımıza yalnızca doğrudan harici bağlantılar yer alır; gömülü sosyal medya eklentisi veya izleme pikseli kullanılmaz.",
+            "Sitemizde WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC) ile aktif edildiği takdirde Instagram, LinkedIn, Facebook, YouTube, TikTok ve X (eski Twitter) hesaplarımıza yalnızca doğrudan harici bağlantılar yer alır; gömülü sosyal medya eklentisi veya izleme pikseli kullanılmaz.",
             "Sayfalarımızı ziyaret etmenizle bu platformlara hiçbir veri gönderilmez; veri aktarımı yalnızca ilgili bağlantıya kendi isteğinizle tıkladığınızda başlar ve ilgili platformun gizlilik kuralları geçerli olur (DSGVO Madde 6/1-a veya 6/1-b).",
           ],
         },
         {
-          heading: "7. Yerel Yazı Tipleri, Çerezler ve Yönetim Paneli (§ 25 Abs. 2 TDDDG)",
+          heading: "7. Sosyal Medya Varlıklarımız (Facebook, Instagram, LinkedIn, TikTok, X ve YouTube)",
+          paragraphs: [
+            "Müşterilerimiz, adaylar ve iş ortaklarımızla iletişim kurmak ve hizmetlerimiz hakkında bilgilendirme yapmak amacıyla sosyal ağlarda kamuya açık kurumsal profiller işletmekteyiz. Hukuki dayanak; güncel halkla ilişkiler ve etkin iletişim konusundaki meşru menfaatimizdir (DSGVO Madde 6/1-f; somut taleplerde Madde 6/1-b; platforma ayrıca rıza vermiş olmanız halinde Madde 6/1-a). Platform işletmecilerinin kullanıcı verilerini pazar araştırması ve reklam amacıyla işleyebileceğini, cihazlar arası kullanıcı profilleri oluşturabileceğini ve AB/AEA dışındaki ülkelere aktarabileceğini belirtmek isteriz.",
+            "Ortak Sorumluluk (DSGVO Madde 26) ve Hakların Kullanılması: Sayfa istatistikleri (Page Insights / Analytics) kapsamında tarafımız ile ilgili platform işletmecisi arasında kısmen DSGVO Madde 26 uyarınca ortak sorumluluk söz konusudur. DSGVO Madde 15–21 kapsamındaki haklarınızı hem bize karşı hem de doğrudan ilgili platform işletmecisine karşı ileri sürebilirsiniz; ancak kullanıcı verilerine doğrudan erişim yalnızca platform sağlayıcısında bulunduğu için taleplerin doğrudan platforma yöneltilmesi en etkili yoldur.",
+            "Facebook ve Instagram: Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, İrlanda – Sayfa İstatistikleri için DSGVO Madde 26 ortak sorumluluk eki (Page Insights Controller Addendum: https://www.facebook.com/legal/terms/page_controller_addendum). ABD veri aktarımları AB–ABD DPF (Madde 45) ve AB Standart Sözleşme Maddelerine (Madde 46) dayanır. Gizlilik politikaları: https://www.facebook.com/privacy/policy/ ve https://privacycenter.instagram.com/policy/.",
+            "LinkedIn: LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, İrlanda – Sayfa İstatistikleri için DSGVO Madde 26 ortak sorumluluk eki (Joint Controller Addendum: https://legal.linkedin.com/pages-joint-controller-addendum). ABD veri aktarımları AB–ABD DPF ve SCC güvencelerine dayanır. Gizlilik politikası: https://www.linkedin.com/legal/privacy-policy.",
+            "TikTok (aktif olması halinde): TikTok Technology Limited, 10 Earlsfort Terrace, Dublin, D02 T380, İrlanda – Olası üçüncü ülke aktarımları DSGVO Madde 46 uyarınca AB Standart Sözleşme Maddelerine dayanır. Gizlilik politikası: https://www.tiktok.com/legal/page/eea/privacy-policy/de.",
+            "X / eski Twitter (aktif olması halinde): Twitter International Unlimited Company, One Cumberland Place, Fenian Street, Dublin 2, D02 AX07, İrlanda – Üçüncü ülkelere (özellikle ABD) aktarımlar DSGVO Madde 46 uyarınca AB Standart Sözleşme Maddelerine dayanır. Gizlilik politikası: https://x.com/privacy.",
+            "YouTube (aktif olması halinde): Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, İrlanda – ABD veri aktarımları AB–ABD DPF (Madde 45) ve SCC (Madde 46) güvencelerine dayanır. Gizlilik politikası: https://policies.google.com/privacy.",
+          ],
+        },
+        {
+          heading: "8. Yerel Yazı Tipleri, Çerezler ve Yönetim Paneli (§ 25 Abs. 2 TDDDG)",
           paragraphs: [
             "Yazı tipleri kendi sunucumuzdan yerel olarak yüklenir; Google Fonts sunucularına bağlantı kurulmaz.",
             "Sitemizde reklam, izleme veya analitik çerezi kullanılmaz. Yalnızca şifre korumalı yönetim panelinde (/admin) oturum güvenliği için teknik olarak zorunlu HttpOnly çerez (azami 12 saat, § 25 Abs. 2 Nr. 2 TDDDG) kullanılır.",
           ],
         },
         {
-          heading: "8. Veri Sağlama Zorunluluğu ve Otomatik Karar Verme Olmaması",
+          heading: "9. Veri Sağlama Zorunluluğu ve Otomatik Karar Verme Olmaması",
           paragraphs: [
             "Kişisel verilerinizi paylaşmanız kanunen zorunlu değildir; ancak talebinizi yanıtlayabilmemiz için zorunlu işaretli temel iletişim alanları gereklidir (DSGVO Madde 13/2-e). Sitemizde profilleme dâhil otomatik karar verme (DSGVO Madde 22) uygulanmaz.",
           ],
         },
         {
-          heading: "9. Rızayı Geri Alma, Veri Sahibi Hakları, İtiraz Hakkı (Madde 21) ve Denetim Makamı",
+          heading: "10. Rızayı Geri Alma, Veri Sahibi Hakları, İtiraz Hakkı (Madde 21) ve Denetim Makamı",
           paragraphs: [
             "Rızanın Geri Alınması (Madde 7/3 DSGVO): Verdiğiniz açık rızayı istediğiniz zaman geleceğe etkili olmak üzere (ör. kontakt@kalkanpartner.de adresine e-posta göndererek) geri çekebilirsiniz.",
             "Haklarınız: DSGVO uyarınca erişim (Madde 15), düzeltme (Madde 16), silme (Madde 17), kısıtlama (Madde 18) ve veri taşınabilirliği (Madde 20) haklarına sahipsiniz.",
@@ -396,7 +432,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "10. Güncelleme Tarihi",
+          heading: "11. Güncelleme Tarihi",
           paragraphs: [
             "Güncelleme: Kasım 2026. Yasal düzenlemeler veya dijital hizmetlerimizdeki değişiklikler doğrultusunda bu beyan güncellenir.",
           ],
@@ -561,6 +597,12 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
+          heading: "Scope for Social Media Presences",
+          paragraphs: [
+            "Pursuant to § 5 DDG and § 18(2) MStV, this Imprint also applies to our official company presences on Instagram, LinkedIn, and Facebook, as well as – where operated – on TikTok, YouTube, and X (formerly Twitter).",
+          ],
+        },
+        {
           heading: "Copyright",
           paragraphs: [
             "All texts, graphics, and structures created by the site operator on this website are subject to German copyright law. Any reproduction or use beyond statutory copyright limits requires prior written consent.",
@@ -621,25 +663,37 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
         {
           heading: "6. External Links to Messengers & Social Networks",
           paragraphs: [
-            "Our website includes plain outbound links to WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC), and – where activated – our business profiles on Instagram, LinkedIn, Facebook, YouTube, and TikTok. No embedded social plugins or tracking pixels are used.",
+            "Our website includes plain outbound links to WhatsApp (WhatsApp Ireland Ltd. / Meta Platforms Inc.), Telegram (Telegram FZ-LLC), and – where activated – our business profiles on Instagram, LinkedIn, Facebook, YouTube, TikTok, and X (formerly Twitter). No embedded social plugins or tracking pixels are used.",
             "Simply visiting our pages transfers no data to these platforms; data transmission occurs only if you actively click the respective link, at which point the respective provider's privacy policy applies (Art. 6(1)(a) or (b) GDPR).",
           ],
         },
         {
-          heading: "7. Self-Hosted Fonts, Cookies & Admin Session (§ 25(2) TDDDG)",
+          heading: "7. Our Social Media Presences (Facebook, Instagram, LinkedIn, TikTok, X & YouTube)",
+          paragraphs: [
+            "We operate publicly accessible company profiles on social networks to communicate with clients, prospects, candidates, and business partners and to share information about our services. The legal basis is our legitimate interest in modern public relations and effective communication under Art. 6(1)(f) GDPR (for specific inquiries, Art. 6(1)(b) GDPR; where you have consented to the platform, Art. 6(1)(a) GDPR). Please note that platform operators regularly process user data for market research and advertising purposes, create cross-device user profiles (including via cookies), and may transfer data to third countries outside the EU/EEA.",
+            "Joint Controllership (Art. 26 GDPR) & Exercising Your Rights: With respect to page analytics (Page Insights), joint controllership pursuant to Art. 26 GDPR exists in part between us and the respective platform operator. While you may assert your GDPR rights (Art. 15–21 GDPR) against either us or the platform provider, contacting the respective platform provider directly is generally most effective, as only they have direct access to user data stored on their infrastructure.",
+            "Facebook & Instagram: Meta Platforms Ireland Limited, Merrion Road, Dublin 4, D04 X2K5, Ireland – Joint controllership for Page Insights under Art. 26 GDPR (Page Insights Controller Addendum: https://www.facebook.com/legal/terms/page_controller_addendum). US data transfers rely on the EU–US Data Privacy Framework (DPF, Art. 45 GDPR) and EU Standard Contractual Clauses (Art. 46 GDPR). Privacy policies: https://www.facebook.com/privacy/policy/ and https://privacycenter.instagram.com/policy/.",
+            "LinkedIn: LinkedIn Ireland Unlimited Company, Wilton Place, Dublin 2, Ireland – Joint controllership for Page Insights under Art. 26 GDPR (Joint Controller Addendum: https://legal.linkedin.com/pages-joint-controller-addendum). US data transfers rely on the EU–US DPF (Art. 45 GDPR) and EU Standard Contractual Clauses (Art. 46 GDPR). Privacy policy: https://www.linkedin.com/legal/privacy-policy.",
+            "TikTok (where active): TikTok Technology Limited, 10 Earlsfort Terrace, Dublin, D02 T380, Ireland – Any third-country transfers rely on EU Standard Contractual Clauses pursuant to Art. 46 GDPR. Privacy policy: https://www.tiktok.com/legal/page/eea/privacy-policy/en.",
+            "X / formerly Twitter (where active): Twitter International Unlimited Company, One Cumberland Place, Fenian Street, Dublin 2, D02 AX07, Ireland – Third-country transfers (notably to the USA) rely on EU Standard Contractual Clauses pursuant to Art. 46 GDPR. Privacy policy: https://x.com/privacy.",
+            "YouTube (where active): Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland – US data transfers rely on the EU–US DPF (Art. 45 GDPR) and EU Standard Contractual Clauses (Art. 46 GDPR). Privacy policy: https://policies.google.com/privacy.",
+          ],
+        },
+        {
+          heading: "8. Self-Hosted Fonts, Cookies & Admin Session (§ 25(2) TDDDG)",
           paragraphs: [
             "Web fonts are self-hosted on our server; no connection to Google Fonts servers occurs.",
             "We use no tracking, analytics, or advertising cookies. Only a strictly necessary signed HttpOnly session cookie (max. 12 hours, § 25(2) No. 2 TDDDG and Art. 6(1)(f) GDPR) is set when an administrator logs into /admin.",
           ],
         },
         {
-          heading: "8. Requirement to Provide Data & No Automated Decision-Making",
+          heading: "9. Requirement to Provide Data & No Automated Decision-Making",
           paragraphs: [
             "Providing personal data is neither legally nor contractually mandatory, though fields marked as required are necessary to process your inquiry (Art. 13(2)(e) GDPR). No automated decision-making or profiling under Art. 22 GDPR takes place.",
           ],
         },
         {
-          heading: "9. Withdrawal of Consent, Rights, Right to Object (Art. 21) & Supervisory Authority",
+          heading: "10. Withdrawal of Consent, Rights, Right to Object (Art. 21) & Supervisory Authority",
           paragraphs: [
             "Withdrawal of Consent (Art. 7(3) GDPR): You may withdraw any consent at any time with future effect (e.g., via email to kontakt@kalkanpartner.de).",
             "Your Rights: You have the right to access (Art. 15), rectification (Art. 16), erasure (Art. 17), restriction (Art. 18), and data portability (Art. 20 GDPR).",
@@ -648,7 +702,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "10. Last Updated",
+          heading: "11. Last Updated",
           paragraphs: [
             "Last Updated: November 2026. This Privacy Policy is updated whenever legal requirements or our digital services change.",
           ],
