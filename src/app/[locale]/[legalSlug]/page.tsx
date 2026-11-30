@@ -6,11 +6,13 @@ import {
   ACTIVE_LOCALES,
   isValidLocale,
   LEGAL_SLUGS,
+  LOCALE_META,
   resolveLegalDocKey,
   type LegalDocKey,
   type Locale,
 } from "@/i18n/config";
 import { siteConfig } from "@/config/site";
+import { getSiteBaseUrl } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/cms";
 import { getLegalContent } from "@/content/legal";
 
@@ -38,18 +40,33 @@ export async function generateMetadata({
   const legalDict = getLegalContent(locale);
   const doc = legalDict[docKey];
   const canonicalSlug = LEGAL_SLUGS[locale][docKey];
+  const canonicalPath = `/${locale}/${canonicalSlug}`;
+  const baseUrl = getSiteBaseUrl();
 
   return {
     title: { absolute: doc.seoTitle },
     description: doc.seoDescription,
     alternates: {
-      canonical: `/${locale}/${canonicalSlug}`,
+      canonical: canonicalPath,
       languages: {
         "de-DE": `/de/${LEGAL_SLUGS.de[docKey]}`,
         "tr-TR": `/tr/${LEGAL_SLUGS.tr[docKey]}`,
         "en-US": `/en/${LEGAL_SLUGS.en[docKey]}`,
         "x-default": `/de/${LEGAL_SLUGS.de[docKey]}`,
       },
+    },
+    openGraph: {
+      title: doc.seoTitle,
+      description: doc.seoDescription,
+      url: `${baseUrl}${canonicalPath}`,
+      type: "website",
+      locale: LOCALE_META[locale].ogLocale,
+      siteName: siteConfig.brandName,
+    },
+    twitter: {
+      card: "summary",
+      title: doc.seoTitle,
+      description: doc.seoDescription,
     },
   };
 }

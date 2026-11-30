@@ -11,8 +11,9 @@ import {
   Lock,
   ShieldAlert,
 } from "lucide-react";
-import { ACTIVE_LOCALES, isValidLocale, LOCALE_META } from "@/i18n/config";
+import { ACTIVE_LOCALES, isValidLocale } from "@/i18n/config";
 import { siteConfig } from "@/config/site";
+import { buildPageMetadata, getSiteBaseUrl } from "@/lib/seo";
 import { getDepartmentImage } from "@/config/department-images";
 import {
   getServiceBySlug,
@@ -36,29 +37,19 @@ export async function generateMetadata({
   if (!isValidLocale(locale) || !isValidServiceSlug(slug)) return {};
 
   const service = getServiceBySlug(locale, slug);
-  const meta = LOCALE_META[locale];
+  const heroPhotoSrc = service.heroImage?.src || getDepartmentImage(slug);
+  const heroPhotoAlt = service.heroImage?.alt || service.title;
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/services/${slug}`,
     title: service.seo.title,
     description: service.seo.description,
     keywords: service.seo.keywords,
-    alternates: {
-      canonical: `/${locale}/services/${slug}`,
-      languages: {
-        "de-DE": `/de/services/${slug}`,
-        "tr-TR": `/tr/services/${slug}`,
-        "en-US": `/en/services/${slug}`,
-        "x-default": `/de/services/${slug}`,
-      },
-    },
-    openGraph: {
-      title: service.seo.title,
-      description: service.seo.description,
-      type: "article",
-      locale: meta.ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+    type: "article",
+    image: heroPhotoSrc,
+    imageAlt: heroPhotoAlt,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -79,17 +70,51 @@ export default async function ServiceDetailPage({
     getServiceBySlug(locale, relSlug)
   );
 
+  const baseUrl = getSiteBaseUrl();
+  const pageUrl = `${baseUrl}/${locale}/services/${slug}`;
+
   const serviceJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: service.title,
-    description: service.seo.description,
-    provider: {
-      "@type": "Organization",
-      name: siteConfig.brandName,
-    },
-    areaServed: ["DE", "TR"],
-    availableLanguage: ["German", "Turkish", "English"],
+    "@graph": [
+      {
+        "@type": "Service",
+        name: service.title,
+        description: service.seo.description,
+        url: pageUrl,
+        image: `${baseUrl}${heroPhotoSrc}`,
+        provider: {
+          "@id": `${baseUrl}/#organization`,
+          "@type": "Organization",
+          name: siteConfig.brandName,
+          url: baseUrl,
+        },
+        areaServed: ["DE", "TR"],
+        availableLanguage: ["German", "Turkish", "English"],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: overview.breadcrumbHome,
+            item: `${baseUrl}/${locale}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: overview.breadcrumbServices,
+            item: `${baseUrl}/${locale}/services`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: service.title,
+            item: pageUrl,
+          },
+        ],
+      },
+    ],
   };
 
   return (

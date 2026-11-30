@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
-import { isValidLocale, LOCALE_META } from "@/i18n/config";
-import { siteConfig } from "@/config/site";
+import { isValidLocale } from "@/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 import { getPagesContent } from "@/content/pages";
 
 export async function generateMetadata({
@@ -15,26 +15,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const { howWeWork } = getPagesContent(locale);
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/how-we-work",
     title: howWeWork.seo.title,
     description: howWeWork.seo.description,
-    alternates: {
-      canonical: `/${locale}/how-we-work`,
-      languages: {
-        "de-DE": "/de/how-we-work",
-        "tr-TR": "/tr/how-we-work",
-        "en-US": "/en/how-we-work",
-        "x-default": "/de/how-we-work",
-      },
-    },
-    openGraph: {
-      title: howWeWork.seo.title,
-      description: howWeWork.seo.description,
-      type: "website",
-      locale: LOCALE_META[locale].ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+  });
 }
 
 export default async function HowWeWorkPage({

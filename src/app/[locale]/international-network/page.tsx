@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Check, Globe2, ShieldCheck } from "lucide-react";
-import { isValidLocale, LOCALE_META } from "@/i18n/config";
-import { siteConfig } from "@/config/site";
+import { isValidLocale } from "@/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 import { getPagesContent } from "@/content/pages";
 
 export async function generateMetadata({
@@ -16,26 +16,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const { network } = getPagesContent(locale);
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/international-network",
     title: network.seo.title,
     description: network.seo.description,
-    alternates: {
-      canonical: `/${locale}/international-network`,
-      languages: {
-        "de-DE": "/de/international-network",
-        "tr-TR": "/tr/international-network",
-        "en-US": "/en/international-network",
-        "x-default": "/de/international-network",
-      },
-    },
-    openGraph: {
-      title: network.seo.title,
-      description: network.seo.description,
-      type: "website",
-      locale: LOCALE_META[locale].ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+  });
 }
 
 export default async function InternationalNetworkPage({

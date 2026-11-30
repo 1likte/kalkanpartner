@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock } from "lucide-react";
-import { isValidLocale, LOCALE_META } from "@/i18n/config";
-import { siteConfig } from "@/config/site";
+import { isValidLocale } from "@/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 import { getDepartmentImage } from "@/config/department-images";
 import { getPagesContent } from "@/content/pages";
 
@@ -17,26 +17,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const { insights } = getPagesContent(locale);
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/insights",
     title: insights.seo.title,
     description: insights.seo.description,
-    alternates: {
-      canonical: `/${locale}/insights`,
-      languages: {
-        "de-DE": "/de/insights",
-        "tr-TR": "/tr/insights",
-        "en-US": "/en/insights",
-        "x-default": "/de/insights",
-      },
-    },
-    openGraph: {
-      title: insights.seo.title,
-      description: insights.seo.description,
-      type: "website",
-      locale: LOCALE_META[locale].ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+  });
 }
 
 export default async function InsightsPage({

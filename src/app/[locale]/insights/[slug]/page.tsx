@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Clock } from "lucide-react";
 import { ACTIVE_LOCALES, isValidLocale, LOCALE_META } from "@/i18n/config";
 import { siteConfig } from "@/config/site";
+import { buildPageMetadata, getSiteBaseUrl } from "@/lib/seo";
 import { getDepartmentImage } from "@/config/department-images";
 import {
   getAllInsightSlugs,
@@ -29,26 +30,15 @@ export async function generateMetadata({
   const article = getInsightBySlug(locale, slug);
   if (!article) return {};
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/insights/${slug}`,
     title: `${article.title} | KALKAN PARTNER`,
     description: article.seoDescription,
-    alternates: {
-      canonical: `/${locale}/insights/${slug}`,
-      languages: {
-        "de-DE": `/de/insights/${slug}`,
-        "tr-TR": `/tr/insights/${slug}`,
-        "en-US": `/en/insights/${slug}`,
-        "x-default": `/de/insights/${slug}`,
-      },
-    },
-    openGraph: {
-      title: article.title,
-      description: article.seoDescription,
-      type: "article",
-      locale: LOCALE_META[locale].ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+    type: "article",
+    image: getDepartmentImage(article.relatedServiceSlug),
+    imageAlt: article.title,
+  });
 }
 
 export default async function InsightArticlePage({
@@ -63,9 +53,63 @@ export default async function InsightArticlePage({
   if (!article) notFound();
 
   const { insights, contact } = getPagesContent(locale);
+  const baseUrl = getSiteBaseUrl();
+  const articleUrl = `${baseUrl}/${locale}/insights/${slug}`;
+  const articleImage = getDepartmentImage(article.relatedServiceSlug);
+
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        headline: article.title,
+        description: article.seoDescription,
+        image: `${baseUrl}${articleImage}`,
+        inLanguage: LOCALE_META[locale].htmlLang,
+        author: {
+          "@id": `${baseUrl}/#organization`,
+          "@type": "Organization",
+          name: siteConfig.brandName,
+        },
+        publisher: {
+          "@id": `${baseUrl}/#organization`,
+          "@type": "Organization",
+          name: siteConfig.brandName,
+        },
+        mainEntityOfPage: articleUrl,
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: siteConfig.brandName,
+            item: `${baseUrl}/${locale}`,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: insights.title,
+            item: `${baseUrl}/${locale}/insights`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: article.title,
+            item: articleUrl,
+          },
+        ],
+      },
+    ],
+  };
 
   return (
     <article className="bg-surface">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+      />
       <section className="relative overflow-hidden bg-navy-deep text-white">
         <div className="absolute inset-0 bg-architectural-grid opacity-40" />
         <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">

@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
-import { isValidLocale, LOCALE_META } from "@/i18n/config";
-import { siteConfig } from "@/config/site";
+import { isValidLocale } from "@/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 import { getPagesContent } from "@/content/pages";
 
 export async function generateMetadata({
@@ -16,26 +16,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const { about } = getPagesContent(locale);
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/about",
     title: about.seo.title,
     description: about.seo.description,
-    alternates: {
-      canonical: `/${locale}/about`,
-      languages: {
-        "de-DE": "/de/about",
-        "tr-TR": "/tr/about",
-        "en-US": "/en/about",
-        "x-default": "/de/about",
-      },
-    },
-    openGraph: {
-      title: about.seo.title,
-      description: about.seo.description,
-      type: "website",
-      locale: LOCALE_META[locale].ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+  });
 }
 
 export default async function AboutPage({

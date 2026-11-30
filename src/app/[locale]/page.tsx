@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { isValidLocale, LOCALE_META } from "@/i18n/config";
+import { isValidLocale } from "@/i18n/config";
 import { getDictionary } from "@/content";
-import { siteConfig } from "@/config/site";
+import { buildPageMetadata } from "@/lib/seo";
 import { getPartnerLogosSettings } from "@/lib/cms";
 import { HeroSection } from "@/components/home/HeroSection";
 import { DepartmentsSection } from "@/components/home/DepartmentsSection";
@@ -21,29 +21,14 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
 
   const dict = getDictionary(locale);
-  const meta = LOCALE_META[locale];
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "",
     title: dict.meta.title,
     description: dict.meta.description,
     keywords: dict.meta.keywords,
-    alternates: {
-      canonical: `/${locale}`,
-      languages: {
-        "de-DE": "/de",
-        "tr-TR": "/tr",
-        "en-US": "/en",
-        "x-default": "/de",
-      },
-    },
-    openGraph: {
-      title: dict.meta.title,
-      description: dict.meta.description,
-      type: "website",
-      locale: meta.ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+  });
 }
 
 export default async function LocaleHomePage({

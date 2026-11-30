@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
-import { isValidLocale, LOCALE_META } from "@/i18n/config";
-import { siteConfig } from "@/config/site";
+import { isValidLocale } from "@/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 import { getPagesContent } from "@/content/pages";
 import { FaqAccordion } from "@/components/faq/FaqAccordion";
 
@@ -16,26 +16,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const { faq } = getPagesContent(locale);
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/faq",
     title: faq.seo.title,
     description: faq.seo.description,
-    alternates: {
-      canonical: `/${locale}/faq`,
-      languages: {
-        "de-DE": "/de/faq",
-        "tr-TR": "/tr/faq",
-        "en-US": "/en/faq",
-        "x-default": "/de/faq",
-      },
-    },
-    openGraph: {
-      title: faq.seo.title,
-      description: faq.seo.description,
-      type: "website",
-      locale: LOCALE_META[locale].ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+  });
 }
 
 export default async function FaqPage({
@@ -48,8 +34,27 @@ export default async function FaqPage({
 
   const { faq } = getPagesContent(locale);
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faq.categories.flatMap((category) =>
+      category.items.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      }))
+    ),
+  };
+
   return (
     <div className="bg-surface">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+      />
       <section className="relative overflow-hidden bg-navy-deep text-white">
         <div className="absolute inset-0 bg-architectural-grid opacity-40" />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">

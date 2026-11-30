@@ -10,6 +10,11 @@ import {
 import { getDictionary } from "@/content";
 import { siteConfig } from "@/config/site";
 import { getSiteSettings } from "@/lib/cms";
+import {
+  DEFAULT_OG_IMAGE,
+  getSiteBaseUrl,
+  GOOGLE_SITE_VERIFICATION,
+} from "@/lib/seo";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import "../globals.css";
@@ -42,6 +47,10 @@ export async function generateMetadata({
 
   const dict = getDictionary(locale);
   const meta = LOCALE_META[locale];
+  const baseUrl = getSiteBaseUrl();
+  const alternateLocales = ACTIVE_LOCALES.filter((l) => l !== locale).map(
+    (l) => LOCALE_META[l].ogLocale
+  );
 
   return {
     metadataBase: new URL(siteConfig.siteUrl),
@@ -51,6 +60,20 @@ export async function generateMetadata({
     },
     description: dict.meta.description,
     keywords: dict.meta.keywords,
+    verification: {
+      google: GOOGLE_SITE_VERIFICATION,
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-video-preview": -1,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
     alternates: {
       canonical: `/${locale}`,
       languages: {
@@ -63,9 +86,25 @@ export async function generateMetadata({
     openGraph: {
       title: dict.meta.title,
       description: dict.meta.description,
+      url: `${baseUrl}/${locale}`,
       type: "website",
       locale: meta.ogLocale,
+      alternateLocale: alternateLocales,
       siteName: siteConfig.brandName,
+      images: [
+        {
+          url: DEFAULT_OG_IMAGE,
+          width: 1200,
+          height: 630,
+          alt: dict.meta.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -85,28 +124,56 @@ export default async function LocaleRootLayout({
   const typedLocale: Locale = locale;
   const dict = getDictionary(typedLocale);
   const site = getSiteSettings();
+  const baseUrl = getSiteBaseUrl();
+  const sameAs = [
+    site.instagramUrl,
+    site.linkedinUrl,
+    site.facebookUrl,
+    site.youtubeUrl,
+    site.tiktokUrl,
+  ].filter(Boolean);
 
-  const organizationJsonLd = {
+  const structuredData = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: `${site.owner} – ${site.brandName}`,
-    alternateName: site.brandName,
-    url: siteConfig.siteUrl,
-    description: dict.meta.description,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: site.streetAddress,
-      postalCode: "79739",
-      addressLocality: "Schwörstadt",
-      addressCountry: "DE",
-    },
-    contactPoint: {
-      "@type": "ContactPoint",
-      telephone: site.phoneHref,
-      email: site.email,
-      availableLanguage: ["German", "Turkish", "English"],
-    },
-    areaServed: ["DE", "TR"],
+    "@graph": [
+      {
+        "@type": ["Organization", "ProfessionalService"],
+        "@id": `${baseUrl}/#organization`,
+        name: `${site.owner} – ${site.brandName}`,
+        alternateName: site.brandName,
+        url: baseUrl,
+        logo: `${baseUrl}/brand/kp-logo.png`,
+        image: `${baseUrl}${DEFAULT_OG_IMAGE}`,
+        description: dict.meta.description,
+        email: site.email,
+        telephone: site.phoneHref,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: site.streetAddress,
+          postalCode: "79739",
+          addressLocality: "Schwörstadt",
+          addressCountry: "DE",
+        },
+        contactPoint: {
+          "@type": "ContactPoint",
+          telephone: site.phoneHref,
+          email: site.email,
+          availableLanguage: ["German", "Turkish", "English"],
+        },
+        areaServed: ["DE", "TR"],
+        ...(sameAs.length > 0 ? { sameAs } : {}),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${baseUrl}/#website`,
+        url: baseUrl,
+        name: site.brandName,
+        inLanguage: ["de-DE", "tr-TR", "en-US"],
+        publisher: {
+          "@id": `${baseUrl}/#organization`,
+        },
+      },
+    ],
   };
 
   return (
@@ -118,7 +185,7 @@ export default async function LocaleRootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd),
+            __html: JSON.stringify(structuredData),
           }}
         />
         <Header

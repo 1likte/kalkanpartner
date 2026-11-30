@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CheckCircle2, Info, MessageCircle, Send } from "lucide-react";
-import { isValidLocale, LOCALE_META } from "@/i18n/config";
-import { siteConfig } from "@/config/site";
+import { isValidLocale } from "@/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 import { getSiteSettings } from "@/lib/cms";
 import { getPagesContent } from "@/content/pages";
 import { ContactForm } from "@/components/contact/ContactForm";
@@ -16,26 +16,12 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const { contact } = getPagesContent(locale);
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/contact",
     title: contact.seo.title,
     description: contact.seo.description,
-    alternates: {
-      canonical: `/${locale}/contact`,
-      languages: {
-        "de-DE": "/de/contact",
-        "tr-TR": "/tr/contact",
-        "en-US": "/en/contact",
-        "x-default": "/de/contact",
-      },
-    },
-    openGraph: {
-      title: contact.seo.title,
-      description: contact.seo.description,
-      type: "website",
-      locale: LOCALE_META[locale].ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+  });
 }
 
 export default async function ContactPage({

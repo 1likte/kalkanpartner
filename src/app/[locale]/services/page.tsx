@@ -3,8 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, ShieldCheck } from "lucide-react";
-import { isValidLocale, LOCALE_META } from "@/i18n/config";
-import { siteConfig } from "@/config/site";
+import { isValidLocale } from "@/i18n/config";
+import { buildPageMetadata } from "@/lib/seo";
 import { getDepartmentImage } from "@/config/department-images";
 import { getServiceBySlug, getServicesOverview } from "@/content/services";
 import { DepartmentIcon } from "@/components/services/DepartmentIcon";
@@ -18,29 +18,14 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
 
   const overview = getServicesOverview(locale);
-  const meta = LOCALE_META[locale];
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/services",
     title: overview.seo.title,
     description: overview.seo.description,
     keywords: overview.seo.keywords,
-    alternates: {
-      canonical: `/${locale}/services`,
-      languages: {
-        "de-DE": "/de/services",
-        "tr-TR": "/tr/services",
-        "en-US": "/en/services",
-        "x-default": "/de/services",
-      },
-    },
-    openGraph: {
-      title: overview.seo.title,
-      description: overview.seo.description,
-      type: "website",
-      locale: meta.ogLocale,
-      siteName: siteConfig.brandName,
-    },
-  };
+  });
 }
 
 export default async function ServicesOverviewPage({
