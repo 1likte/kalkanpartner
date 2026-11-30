@@ -195,8 +195,9 @@ export async function PUT(request: Request) {
     revalidatePath("/", "layout");
     return NextResponse.json({
       status: "saved_github",
-      message:
-        "Değişiklikler GitHub deponuza kaydedildi! Vercel otomatik olarak yeni sürümü (~30-45 sn içinde) yayına alıyor.",
+      message: isVercel
+        ? "Değişiklikler GitHub deponuza kaydedildi! Vercel otomatik olarak yeni sürümü (~30-45 sn içinde) yayına alıyor."
+        : "Değişiklikler hem sunucuda anında aktif edildi hem de GitHub deponuza yedeklendi!",
     });
   }
 

@@ -1,0 +1,9 @@
+.git
+.next
+node_modules
+.env*
+npm-debug.log*
+.vercel
+README.md
+*.log
+.DS_Store
