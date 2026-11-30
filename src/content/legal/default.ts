@@ -72,7 +72,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
     privacy: {
       seoTitle: "Datenschutzerklärung | Semra Kalkan – KALKAN PARTNER",
       seoDescription:
-        "DSGVO-konforme Datenschutzerklärung für KALKAN PARTNER einschließlich Informationen zu Hosting (Vercel), E-Mail-Versand, Speicherdauer, Medizintourismus (Art. 9 DSGVO) und Betroffenenrechten.",
+        "DSGVO-konforme Datenschutzerklärung für KALKAN PARTNER einschließlich Informationen zu Hosting in Deutschland (Oracle Cloud Frankfurt), E-Mail-Versand, Speicherdauer, Medizintourismus (Art. 9 DSGVO) und Betroffenenrechten.",
       badge: "DSGVO · DATENSCHUTZ",
       title: "Datenschutzerklärung",
       subtitle:
@@ -88,11 +88,11 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "2. Hosting, Auftragsverarbeitung & Drittlandtransfer (Vercel Inc.)",
+          heading: "2. Hosting & Auftragsverarbeitung (Oracle Cloud Infrastructure – Frankfurt am Main)",
           paragraphs: [
-            "Unsere Website wird bei dem externen Dienstleister Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, gehostet. Mit Vercel besteht ein Auftragsverarbeitungsvertrag (Data Processing Addendum – DPA) gemäß Art. 28 DSGVO.",
-            "Beim Aufruf unserer Seiten erfasst die Infrastruktur von Vercel technisch notwendige Verbindungsdaten (Server-Logfiles: IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene URL, Referrer-URL, Browsertyp und Betriebssystem). Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren, stabilen und performanten Bereitstellung unserer Website gemäß Art. 6 Abs. 1 lit. f DSGVO.",
-            "Drittlandtransfer: Eine Übermittlung technischer Verbindungsdaten in die USA kann nicht ausgeschlossen werden. Vercel Inc. ist nach dem EU-US Data Privacy Framework (DPF) zertifiziert, sodass ein Angemessenheitsbeschluss der EU-Kommission gemäß Art. 45 DSGVO greift; ergänzend stützt sich die Übermittlung auf Standardvertragsklauseln der EU-Kommission gemäß Art. 46 Abs. 2 lit. c DSGVO.",
+            "Unsere Website wird auf einer dedizierten Cloud-Server-Infrastruktur von Oracle Cloud Infrastructure (Anbieter in Deutschland: Oracle Deutschland B.V. & Co. KG, Riesstraße 25, 80992 München, Deutschland; Konzernmutter: Oracle Corporation, 2300 Oracle Way, Austin, TX 78741, USA) im Rechenzentrum Frankfurt am Main, Deutschland (Region eu-frankfurt-1) gehostet. Die Verarbeitung erfolgt auf Grundlage des Data Processing Agreements (DPA / Auftragsverarbeitungsvertrag) von Oracle gemäß Art. 28 DSGVO.",
+            "Beim Aufruf unserer Seiten erfasst die Server- und Proxy-Infrastruktur technisch notwendige Verbindungsdaten (Server-Logfiles: IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene URL, Referrer-URL, Browsertyp und Betriebssystem). Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren, stabilen und performanten Bereitstellung unserer Website gemäß Art. 6 Abs. 1 lit. f DSGVO.",
+            "Datenstandort & Drittlandgarantien: Die reguläre Speicherung und Verarbeitung erfolgt im Rechenzentrum Frankfurt am Main (Deutschland / EU). Soweit im Rahmen konzerninterner technischer Infrastruktur- oder Supportprozesse ein Zugriff aus Drittländern (insbesondere USA) nicht vollständig ausgeschlossen werden kann, greifen die EU-US Data Privacy Framework-Zertifizierung (DPF, Art. 45 DSGVO), EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO) sowie verbindliche interne Datenschutzvorschriften (Binding Corporate Rules – BCR) von Oracle.",
             "Speicherdauer: Server-Logfiles werden spätestens nach 30 Tagen automatisch gelöscht, sofern keine sicherheitsrelevante Aufklärung (z. B. bei Angriffsversuchen) eine längere Aufbewahrung zu Beweiszwecken erfordert.",
           ],
         },
@@ -343,7 +343,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
     privacy: {
       seoTitle: "Gizlilik ve Kişisel Verilerin Korunması Beyanı | KALKAN PARTNER",
       seoDescription:
-        "DSGVO (GDPR) uyumlu gizlilik beyanı: Vercel barındırma ve ABD veri aktarımı, e-posta iletimi, saklama süreleri, sağlık turizmi rızası (Madde 9) ve veri sahibi hakları.",
+        "DSGVO (GDPR) uyumlu gizlilik beyanı: Almanya (Oracle Cloud Frankfurt) sunucu barındırma, e-posta iletimi, saklama süreleri, sağlık turizmi rızası (Madde 9) ve veri sahibi hakları.",
       badge: "DSGVO · GİZLİLİK BEYANI",
       title: "Gizlilik ve Kişisel Verilerin Korunması Beyanı",
       subtitle:
@@ -359,11 +359,11 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "2. Barındırma (Vercel Inc.), Veri İşleme Sözleşmesi ve ABD Aktarımı",
+          heading: "2. Barındırma ve Veri İşleme Sözleşmesi (Oracle Cloud Infrastructure – Frankfurt, Almanya)",
           paragraphs: [
-            "Web sitemiz Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, ABD altyapısında barındırılmaktadır. Vercel ile DSGVO Madde 28 uyarınca Veri İşleme Sözleşmesi (Data Processing Addendum – DPA) mevcuttur.",
-            "Siteye erişildiğinde teknik güvenlik ve kararlı çalışma amacıyla sunucu günlük kayıtları (IP adresi, tarih/saat, erişilen sayfa, yönlendiren URL, tarayıcı ve işletim sistemi) otomatik olarak işlenir (DSGVO Madde 6/1-f meşru menfaat).",
-            "Üçüncü Ülke Aktarımı: Teknik bağlantı verilerinin ABD'ye aktarılması söz konusu olabilir. Vercel Inc., AB–ABD Veri Gizliliği Çerçevesi (EU–US Data Privacy Framework – DPF) kapsamında sertifikalı olup DSGVO Madde 45 yeterlilik kararına ve ek olarak AB Standart Sözleşme Maddelerine (SCC, Madde 46/2-c) dayanmaktadır.",
+            "Web sitemiz Oracle Cloud Infrastructure'ın Almanya'daki Frankfurt am Main veri merkezinde (eu-frankfurt-1 bölgesi; Almanya temsilcisi: Oracle Deutschland B.V. & Co. KG, Riesstraße 25, 80992 Münih, Almanya; ana şirket: Oracle Corporation, 2300 Oracle Way, Austin, TX 78741, ABD) yer alan özel bulut sunucu altyapısında barındırılmaktadır. Veri işleme faaliyetleri, Oracle ile DSGVO Madde 28 uyarınca geçerli Veri İşleme Sözleşmesi (Data Processing Agreement – DPA) temelinde yürütülür.",
+            "Siteye erişildiğinde teknik güvenlik ve kararlı çalışma amacıyla sunucu ve vekil (proxy) altyapısı tarafından teknik açıdan zorunlu bağlantı verileri (sunucu günlük kayıtları: IP adresi, tarih/saat, erişilen sayfa, yönlendiren URL, tarayıcı ve işletim sistemi) otomatik olarak işlenir (DSGVO Madde 6/1-f meşru menfaat).",
+            "Veri Konumu ve Üçüncü Ülke Güvenceleri: Olağan depolama ve işleme faaliyetleri Frankfurt am Main (Almanya / AB) veri merkezinde gerçekleşir. Grup içi teknik altyapı veya destek süreçleri kapsamında üçüncü ülkelerden (özellikle ABD'den) olası erişimlerin tamamen dışlanamadığı istisnai durumlarda ise Oracle'ın AB–ABD Veri Gizliliği Çerçevesi (EU–US DPF, Madde 45), AB Standart Sözleşme Maddeleri (SCC, Madde 46/2-c) ve Bağlayıcı Şirket Kuralları (Binding Corporate Rules – BCR) güvenceleri uygulanır.",
             "Saklama Süresi: Sunucu günlük (log) kayıtları, güvenlik ihlali incelemesi gerekmediği sürece en geç 30 gün içinde otomatik olarak silinir.",
           ],
         },
@@ -613,7 +613,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
     privacy: {
       seoTitle: "Privacy Policy | Semra Kalkan – KALKAN PARTNER",
       seoDescription:
-        "GDPR (DSGVO) Privacy Policy covering Vercel Inc. hosting & EU-US Data Privacy Framework, email dispatch, retention periods, Art. 9 medical tourism consent, and LfDI Baden-Württemberg.",
+        "GDPR (DSGVO) Privacy Policy covering German hosting (Oracle Cloud Frankfurt), email dispatch, retention periods, Art. 9 medical tourism consent, and LfDI Baden-Württemberg.",
       badge: "GDPR / DSGVO · PRIVACY POLICY",
       title: "Privacy Policy",
       subtitle:
@@ -629,11 +629,11 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           ],
         },
         {
-          heading: "2. Hosting, Data Processing Agreement & US Transfers (Vercel Inc.)",
+          heading: "2. Hosting & Data Processing Agreement (Oracle Cloud Infrastructure – Frankfurt, Germany)",
           paragraphs: [
-            "This website is hosted by Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA, under a Data Processing Addendum (DPA) pursuant to Art. 28 GDPR.",
-            "When accessing our pages, Vercel automatically processes technically necessary server log files (IP address, timestamp, requested URL, referrer URL, browser type, and operating system) based on our legitimate interest in secure and reliable operation (Art. 6(1)(f) GDPR).",
-            "Third-Country Transfer: Technical connection data may be processed in the United States. Vercel Inc. is certified under the EU–US Data Privacy Framework (DPF, adequacy decision pursuant to Art. 45 GDPR) and additionally relies on EU Standard Contractual Clauses (SCCs, Art. 46(2)(c) GDPR).",
+            "This website is hosted on dedicated cloud server infrastructure operated by Oracle Cloud Infrastructure (German entity: Oracle Deutschland B.V. & Co. KG, Riesstraße 25, 80992 Munich, Germany; parent company: Oracle Corporation, 2300 Oracle Way, Austin, TX 78741, USA) in its Frankfurt am Main data center, Germany (region eu-frankfurt-1). Processing is governed by Oracle's Data Processing Agreement (DPA) pursuant to Art. 28 GDPR.",
+            "When accessing our pages, the server and proxy infrastructure automatically processes technically necessary connection data (server log files: IP address, timestamp, requested URL, referrer URL, browser type, and operating system) based on our legitimate interest in secure and reliable operation (Art. 6(1)(f) GDPR).",
+            "Data Residency & Third-Country Safeguards: Regular storage and processing take place within the Frankfurt am Main data center (Germany / EU). To the extent intra-group technical infrastructure or support operations from third countries (notably the United States) cannot be entirely ruled out, Oracle relies on EU–US Data Privacy Framework (DPF) certification (Art. 45 GDPR), EU Standard Contractual Clauses (SCCs, Art. 46(2)(c) GDPR), and Binding Corporate Rules (BCRs).",
             "Retention Period: Server log files are automatically deleted within a maximum of 30 days unless required longer to investigate a concrete security incident.",
           ],
         },
