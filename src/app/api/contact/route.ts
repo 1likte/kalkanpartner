@@ -39,6 +39,58 @@ const VALID_DEPARTMENTS = new Set([
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
+const RATE_LIMIT_MAX_REQUESTS = 2;
+const submissionLog = new Map<string, number[]>();
+
+const RATE_LIMIT_MESSAGE: Record<string, string> = {
+  de: "Sie haben kürzlich bereits Anfragen gesendet. Bitte warten Sie einige Minuten, bevor Sie erneut senden.",
+  tr: "Kısa süre içinde en fazla 2 talep gönderebilirsiniz. Lütfen birkaç dakika bekleyip tekrar deneyin.",
+  en: "You have already submitted inquiries recently. Please wait a few minutes before trying again.",
+};
+
+function getClientIp(request: Request): string {
+  const forwarded = request.headers.get("x-forwarded-for");
+  if (forwarded) {
+    const first = forwarded.split(",")[0]?.trim();
+    if (first) return first;
+  }
+  const realIp = request.headers.get("x-real-ip")?.trim();
+  return realIp || "unknown";
+}
+
+function checkAndRecordRateLimit(
+  ip: string,
+  now: number
+): { allowed: boolean; retryAfterSec: number } {
+  if (submissionLog.size > 500) {
+    for (const [key, timestamps] of submissionLog.entries()) {
+      const valid = timestamps.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+      if (valid.length === 0) {
+        submissionLog.delete(key);
+      } else {
+        submissionLog.set(key, valid);
+      }
+    }
+  }
+
+  const existing = submissionLog.get(ip) ?? [];
+  const recent = existing.filter((ts) => now - ts < RATE_LIMIT_WINDOW_MS);
+
+  if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
+    const retryAfterSec = Math.max(
+      1,
+      Math.ceil((recent[0] + RATE_LIMIT_WINDOW_MS - now) / 1000)
+    );
+    submissionLog.set(ip, recent);
+    return { allowed: false, retryAfterSec };
+  }
+
+  recent.push(now);
+  submissionLog.set(ip, recent);
+  return { allowed: true, retryAfterSec: 0 };
+}
+
 function sanitize(value: unknown, maxLen: number): string {
   if (typeof value !== "string") return "";
   return value.trim().slice(0, maxLen);
@@ -125,6 +177,25 @@ export async function POST(request: Request) {
         message: "Required fields or mandatory consents are missing.",
       },
       { status: 400 }
+    );
+  }
+
+  // 4. Rate limit: max 2 valid submissions per 10 minutes per IP
+  const clientIp = getClientIp(request);
+  const { allowed, retryAfterSec } = checkAndRecordRateLimit(
+    clientIp,
+    Date.now()
+  );
+  if (!allowed) {
+    return NextResponse.json(
+      {
+        status: "rate_limited",
+        message: RATE_LIMIT_MESSAGE[locale] || RATE_LIMIT_MESSAGE.de,
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(retryAfterSec) },
+      }
     );
   }
 
