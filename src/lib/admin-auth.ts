@@ -3,6 +3,82 @@ import { cookies } from "next/headers";
 
 export const ADMIN_COOKIE_NAME = "kp_admin_session";
 const SESSION_DURATION_MS = 12 * 60 * 60 * 1000; // 12 hours
+const PORTAL_GATE_DURATION_MS = 30 * 60 * 1000; // 30 minutes
+
+const RESERVED_ADMIN_SLUGS = new Set([
+  "de",
+  "tr",
+  "en",
+  "api",
+  "admin",
+  "_next",
+  "images",
+  "brand",
+  "legal",
+  "robots.txt",
+  "sitemap.xml",
+]);
+
+/**
+ * Resolve optional secret admin URL slug from ADMIN_PATH_SLUG.
+ * Must be >= 6 characters of [a-zA-Z0-9_-] and not collide with reserved routes.
+ */
+export function getAdminPathSlug(): string | null {
+  const raw = (process.env.ADMIN_PATH_SLUG || "")
+    .trim()
+    .replace(/^\/+|\/+$/g, "");
+  if (raw.length < 6) return null;
+  if (!/^[a-zA-Z0-9_-]+$/.test(raw)) return null;
+  if (RESERVED_ADMIN_SLUGS.has(raw.toLowerCase())) return null;
+  return raw;
+}
+
+/**
+ * Create a short-lived signed portal gate token embedded in the login form
+ * so direct requests to /api/admin/login without visiting the secret URL fail.
+ */
+export function createPortalGateToken(secret: string): string {
+  const expiresAt = Date.now() + PORTAL_GATE_DURATION_MS;
+  const payload = Buffer.from(
+    JSON.stringify({ t: "kp-portal", exp: expiresAt }),
+    "utf8"
+  ).toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", secret)
+    .update(payload)
+    .digest("base64url");
+  return `${payload}.${sig}`;
+}
+
+export function verifyPortalGateToken(
+  token: string | undefined,
+  secret: string
+): boolean {
+  if (!token || !secret) return false;
+  const parts = token.split(".");
+  if (parts.length !== 2) return false;
+
+  const [payload, sig] = parts;
+  const expectedSig = crypto
+    .createHmac("sha256", secret)
+    .update(payload)
+    .digest("base64url");
+
+  if (!safeCompare(sig, expectedSig)) return false;
+
+  try {
+    const parsed = JSON.parse(
+      Buffer.from(payload, "base64url").toString("utf8")
+    ) as { t?: string; exp?: number };
+    return (
+      parsed.t === "kp-portal" &&
+      typeof parsed.exp === "number" &&
+      Date.now() <= parsed.exp
+    );
+  } catch {
+    return false;
+  }
+}
 
 function sha256Buffer(input: string): Buffer {
   return crypto.createHash("sha256").update(input, "utf8").digest();

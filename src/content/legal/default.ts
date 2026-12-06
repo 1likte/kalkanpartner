@@ -142,7 +142,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           heading: "8. Lokale Schriftarten, Cookies & Administrationsbereich (§ 25 Abs. 2 TDDDG)",
           paragraphs: [
             "Schriftarten werden lokal von unserem eigenen Server ausgeliefert (selbstgehostete Webfonts); beim Seitenaufruf findet keine Verbindung zu Servern von Google Fonts statt.",
-            "Unsere Website setzt keine Analyse-, Tracking- oder Werbe-Cookies ein. Lediglich bei Anmeldung im geschützten Administrationsbereich (/admin) wird ein technisch zwingend erforderliches, kryptografisch signiertes Sitzungs-Cookie (HttpOnly, Speicherdauer max. 12 Stunden) gemäß § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO gespeichert.",
+            "Unsere Website setzt keine Analyse-, Tracking- oder Werbe-Cookies ein. Lediglich bei Anmeldung im geschützten Administrationsbereich wird ein technisch zwingend erforderliches, kryptografisch signiertes Sitzungs-Cookie (HttpOnly, Speicherdauer max. 12 Stunden) gemäß § 25 Abs. 2 Nr. 2 TDDDG und Art. 6 Abs. 1 lit. f DSGVO gespeichert.",
           ],
         },
         {
@@ -413,7 +413,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           heading: "8. Yerel Yazı Tipleri, Çerezler ve Yönetim Paneli (§ 25 Abs. 2 TDDDG)",
           paragraphs: [
             "Yazı tipleri kendi sunucumuzdan yerel olarak yüklenir; Google Fonts sunucularına bağlantı kurulmaz.",
-            "Sitemizde reklam, izleme veya analitik çerezi kullanılmaz. Yalnızca şifre korumalı yönetim panelinde (/admin) oturum güvenliği için teknik olarak zorunlu HttpOnly çerez (azami 12 saat, § 25 Abs. 2 Nr. 2 TDDDG) kullanılır.",
+            "Sitemizde reklam, izleme veya analitik çerezi kullanılmaz. Yalnızca şifre korumalı yönetim panelinde oturum güvenliği için teknik olarak zorunlu HttpOnly çerez (azami 12 saat, § 25 Abs. 2 Nr. 2 TDDDG) kullanılır.",
           ],
         },
         {
@@ -683,7 +683,7 @@ export const legalContentDefault: Record<Locale, LocaleLegalDictionary> = {
           heading: "8. Self-Hosted Fonts, Cookies & Admin Session (§ 25(2) TDDDG)",
           paragraphs: [
             "Web fonts are self-hosted on our server; no connection to Google Fonts servers occurs.",
-            "We use no tracking, analytics, or advertising cookies. Only a strictly necessary signed HttpOnly session cookie (max. 12 hours, § 25(2) No. 2 TDDDG and Art. 6(1)(f) GDPR) is set when an administrator logs into /admin.",
+            "We use no tracking, analytics, or advertising cookies. Only a strictly necessary signed HttpOnly session cookie (max. 12 hours, § 25(2) No. 2 TDDDG and Art. 6(1)(f) GDPR) is set when an administrator logs into the protected administration area.",
           ],
         },
         {

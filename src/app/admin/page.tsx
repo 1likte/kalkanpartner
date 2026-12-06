@@ -1,6 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { isAdminAuthenticated } from "@/lib/admin-auth";
+import {
+  createPortalGateToken,
+  getAdminEnvConfig,
+  isAdminAuthenticated,
+} from "@/lib/admin-auth";
+import { isAdminTotpConfigured } from "@/lib/admin-totp";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 
@@ -11,7 +16,15 @@ export const metadata: Metadata = {
 
 async function AdminAuthGate() {
   const authenticated = await isAdminAuthenticated();
-  return authenticated ? <AdminDashboard /> : <AdminLogin />;
+  if (authenticated) {
+    return <AdminDashboard />;
+  }
+
+  const { configured, secret } = getAdminEnvConfig();
+  const totpRequired = isAdminTotpConfigured();
+  const portalToken = configured ? createPortalGateToken(secret) : "";
+
+  return <AdminLogin totpRequired={totpRequired} portalToken={portalToken} />;
 }
 
 export default function AdminPage() {

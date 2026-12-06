@@ -2,13 +2,22 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, KeyRound, Lock, ShieldCheck } from "lucide-react";
 import { BrandLogo } from "@/components/brand/BrandLogo";
 
-export function AdminLogin() {
+interface AdminLoginProps {
+  totpRequired?: boolean;
+  portalToken?: string;
+}
+
+export function AdminLogin({
+  totpRequired = false,
+  portalToken = "",
+}: AdminLoginProps) {
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [totpCode, setTotpCode] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -22,7 +31,12 @@ export function AdminLogin() {
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({
+          username,
+          password,
+          totpCode: totpRequired ? totpCode : undefined,
+          portalToken,
+        }),
       });
 
       const data = (await res.json()) as { status?: string; message?: string };
@@ -31,6 +45,9 @@ export function AdminLogin() {
         return;
       }
 
+      if (totpRequired) {
+        setTotpCode("");
+      }
       setError(data.message || "Giriş başarısız.");
     } catch {
       setError("Sunucuya bağlanırken hata oluştu.");
@@ -100,7 +117,42 @@ export function AdminLogin() {
                 className="block w-full rounded-lg border border-border-subtle bg-ivory/60 px-3.5 py-2.5 pr-10 text-sm text-ink focus:border-gold focus:bg-surface focus:outline-none focus:ring-2 focus:ring-gold/30"
                 placeholder="••••••••••••"
               />
-              <button
+              {totpRequired && (
+            <div>
+              <label
+                htmlFor="admin-totp"
+                className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy"
+              >
+                2FA Doğrulama Kodu (6 Hane)
+              </label>
+              <div className="relative mt-2">
+                <input
+                  id="admin-totp"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  autoComplete="one-time-code"
+                  value={totpCode}
+                  onChange={(e) =>
+                    setTotpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                  }
+                  className="block w-full rounded-lg border border-border-subtle bg-ivory/60 px-3.5 py-2.5 pl-10 text-sm tracking-[0.25em] text-ink focus:border-gold focus:bg-surface focus:outline-none focus:ring-2 focus:ring-gold/30"
+                  placeholder="123456"
+                />
+                <KeyRound
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-dark"
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="mt-1 text-[11px] text-muted">
+                Google Authenticator veya Authy uygulamasındaki 6 haneli kodu girin.
+              </p>
+            </div>
+          )}
+
+          <button
                 type="button"
                 onClick={() => setShowPassword((prev) => !prev)}
                 className="absolute inset-y-0 right-0 flex items-center px-3 text-muted hover:text-navy"
@@ -114,6 +166,41 @@ export function AdminLogin() {
               </button>
             </div>
           </div>
+
+          {totpRequired && (
+            <div>
+              <label
+                htmlFor="admin-totp"
+                className="block text-xs font-semibold uppercase tracking-[0.14em] text-navy"
+              >
+                2FA Doğrulama Kodu (6 Hane)
+              </label>
+              <div className="relative mt-2">
+                <input
+                  id="admin-totp"
+                  type="text"
+                  inputMode="numeric"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  autoComplete="one-time-code"
+                  value={totpCode}
+                  onChange={(e) =>
+                    setTotpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                  }
+                  className="block w-full rounded-lg border border-border-subtle bg-ivory/60 px-3.5 py-2.5 pl-10 text-sm tracking-[0.25em] text-ink focus:border-gold focus:bg-surface focus:outline-none focus:ring-2 focus:ring-gold/30"
+                  placeholder="123456"
+                />
+                <KeyRound
+                  className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gold-dark"
+                  aria-hidden="true"
+                />
+              </div>
+              <p className="mt-1 text-[11px] text-muted">
+                Google Authenticator veya Authy uygulamasındaki 6 haneli kodu girin.
+              </p>
+            </div>
+          )}
 
           <button
             type="submit"
