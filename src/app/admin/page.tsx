@@ -1,11 +1,14 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { connection } from "next/server";
 import {
   createPortalGateToken,
   getAdminEnvConfig,
   isAdminAuthenticated,
+  isCurrentDeviceTrusted,
 } from "@/lib/admin-auth";
 import { isAdminTotpConfigured } from "@/lib/admin-totp";
+import { DeviceAuthorization } from "@/components/admin/DeviceAuthorization";
 import { AdminLogin } from "@/components/admin/AdminLogin";
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 
@@ -15,15 +18,22 @@ export const metadata: Metadata = {
 };
 
 async function AdminAuthGate() {
+  await connection();
+
+  const { configured, secret } = getAdminEnvConfig();
+  const portalToken = configured ? createPortalGateToken(secret) : "";
+
+  const device = await isCurrentDeviceTrusted();
+  if (device.enabled && !device.trusted) {
+    return <DeviceAuthorization portalToken={portalToken} />;
+  }
+
   const authenticated = await isAdminAuthenticated();
   if (authenticated) {
     return <AdminDashboard />;
   }
 
-  const { configured, secret } = getAdminEnvConfig();
   const totpRequired = isAdminTotpConfigured();
-  const portalToken = configured ? createPortalGateToken(secret) : "";
-
   return <AdminLogin totpRequired={totpRequired} portalToken={portalToken} />;
 }
 

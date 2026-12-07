@@ -4,45 +4,17 @@ import {
   createSessionToken,
   getAdminEnvConfig,
   getAdminPathSlug,
+  isCurrentDeviceTrusted,
   safeCompare,
   verifyPortalGateToken,
 } from "@/lib/admin-auth";
 import { isAdminTotpConfigured, verifyAdminTotpCode } from "@/lib/admin-totp";
-
-interface AttemptRecord {
-  count: number;
-  blockedUntil: number;
-  lastAttemptAt: number;
-}
-
-const BAN_DECAY_MS = 24 * 60 * 60 * 1000; // 24 hours
-const failedAttempts = new Map<string, AttemptRecord>();
-
-function getClientIp(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) {
-    const first = forwarded.split(",")[0]?.trim();
-    if (first) return first;
-  }
-  const realIp = request.headers.get("x-real-ip")?.trim();
-  return realIp || "local";
-}
-
-function getBanDurationMs(attemptCount: number): number {
-  if (attemptCount >= 7) return 24 * 60 * 60 * 1000; // 24 hours
-  if (attemptCount >= 5) return 2 * 60 * 60 * 1000; // 2 hours
-  if (attemptCount >= 3) return 15 * 60 * 1000; // 15 minutes
-  return 0;
-}
-
-function pruneStaleAttempts(now: number) {
-  if (failedAttempts.size <= 500) return;
-  for (const [ip, rec] of failedAttempts.entries()) {
-    if (now >= rec.blockedUntil && now - rec.lastAttemptAt > BAN_DECAY_MS) {
-      failedAttempts.delete(ip);
-    }
-  }
-}
+import {
+  checkIpBan,
+  clearFailedAttempts,
+  getClientIp,
+  recordFailedAttempt,
+} from "@/lib/admin-rate-limit";
 
 export async function POST(request: Request) {
   const origin = request.headers.get("origin");
@@ -102,23 +74,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ status: "not_found" }, { status: 404 });
   }
 
-  const clientIp = getClientIp(request);
-  const now = Date.now();
-  pruneStaleAttempts(now);
-
-  const record = failedAttempts.get(clientIp);
-  if (record && now < record.blockedUntil) {
-    const retryAfterSec = Math.max(
-      1,
-      Math.ceil((record.blockedUntil - now) / 1000)
+  const device = await isCurrentDeviceTrusted();
+  if (device.enabled && !device.trusted) {
+    return NextResponse.json(
+      {
+        status: "device_unauthorized",
+        message:
+          "Bu cihaz yetkili değil. Önce DEVICE_LOCK_KEY ile cihazı yetkilendirin.",
+      },
+      { status: 403 }
     );
-    const remainingMins = Math.max(1, Math.ceil(retryAfterSec / 60));
+  }
+
+  const clientIp = getClientIp(request);
+  const banStatus = checkIpBan(clientIp);
+  if (banStatus.blocked) {
     return NextResponse.json(
       {
         status: "rate_limited",
-        message: `Çok fazla hatalı giriş denemesi nedeniyle IP adresiniz geçici olarak engellendi. Lütfen ${remainingMins} dakika sonra tekrar deneyin.`,
+        message: `Çok fazla hatalı giriş denemesi nedeniyle IP adresiniz geçici olarak engellendi. Lütfen ${banStatus.remainingMins} dakika sonra tekrar deneyin.`,
       },
-      { status: 429, headers: { "Retry-After": String(retryAfterSec) } }
+      { status: 429, headers: { "Retry-After": String(banStatus.retryAfterSec) } }
     );
   }
 
@@ -132,27 +108,14 @@ export async function POST(request: Request) {
   const totpOk = !totpRequired || verifyAdminTotpCode(inputTotp);
 
   if (!userOk || !passOk || !totpOk) {
-    const baseCount =
-      record && now - record.lastAttemptAt <= BAN_DECAY_MS ? record.count : 0;
-    const nextCount = baseCount + 1;
-    const banDurationMs = getBanDurationMs(nextCount);
-    const blockedUntil = banDurationMs > 0 ? now + banDurationMs : 0;
-
-    failedAttempts.set(clientIp, {
-      count: nextCount,
-      blockedUntil,
-      lastAttemptAt: now,
-    });
-
-    if (banDurationMs > 0) {
-      const retryAfterSec = Math.ceil(banDurationMs / 1000);
-      const remainingMins = Math.max(1, Math.ceil(retryAfterSec / 60));
+    const attempt = recordFailedAttempt(clientIp);
+    if (attempt.banned) {
       return NextResponse.json(
         {
           status: "rate_limited",
-          message: `Çok fazla hatalı giriş denemesi nedeniyle IP adresiniz ${remainingMins} dakika süreyle engellendi.`,
+          message: `Çok fazla hatalı giriş denemesi nedeniyle IP adresiniz ${attempt.remainingMins} dakika süreyle engellendi.`,
         },
-        { status: 429, headers: { "Retry-After": String(retryAfterSec) } }
+        { status: 429, headers: { "Retry-After": String(attempt.retryAfterSec) } }
       );
     }
 
@@ -167,7 +130,7 @@ export async function POST(request: Request) {
     );
   }
 
-  failedAttempts.delete(clientIp);
+  clearFailedAttempts(clientIp);
 
   const token = createSessionToken(username, secret);
   const response = NextResponse.json({ status: "ok" }, { status: 200 });

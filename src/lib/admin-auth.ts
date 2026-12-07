@@ -2,7 +2,9 @@ import crypto from "node:crypto";
 import { cookies } from "next/headers";
 
 export const ADMIN_COOKIE_NAME = "kp_admin_session";
+export const DEVICE_COOKIE_NAME = "kp_trusted_device";
 const SESSION_DURATION_MS = 12 * 60 * 60 * 1000; // 12 hours
+export const DEVICE_DURATION_SECONDS = 90 * 24 * 60 * 60; // 90 days
 const PORTAL_GATE_DURATION_MS = 30 * 60 * 1000; // 30 minutes
 
 const RESERVED_ADMIN_SLUGS = new Set([
@@ -143,9 +145,100 @@ export function verifySessionToken(
   }
 }
 
+export function getDeviceLockKey(): string {
+  return (process.env.DEVICE_LOCK_KEY || "").trim();
+}
+
+export function isDeviceLockEnabled(): boolean {
+  return getDeviceLockKey().length >= 8;
+}
+
+function deriveDeviceSigningKey(
+  sessionSecret: string,
+  deviceLockKey: string
+): Buffer {
+  return sha256Buffer(`${sessionSecret}:${deviceLockKey}`);
+}
+
+export function createTrustedDeviceToken(
+  deviceLabel: string,
+  sessionSecret: string,
+  deviceLockKey: string
+): string {
+  const expiresAt = Date.now() + DEVICE_DURATION_SECONDS * 1000;
+  const payload = Buffer.from(
+    JSON.stringify({ d: deviceLabel, exp: expiresAt }),
+    "utf8"
+  ).toString("base64url");
+  const sig = crypto
+    .createHmac("sha256", deriveDeviceSigningKey(sessionSecret, deviceLockKey))
+    .update(payload)
+    .digest("base64url");
+  return `${payload}.${sig}`;
+}
+
+export function verifyTrustedDeviceToken(
+  token: string | undefined,
+  sessionSecret: string,
+  deviceLockKey: string
+): { valid: boolean; label?: string } {
+  if (!token || !sessionSecret || !deviceLockKey) return { valid: false };
+  const parts = token.split(".");
+  if (parts.length !== 2) return { valid: false };
+
+  const [payload, sig] = parts;
+  const expectedSig = crypto
+    .createHmac("sha256", deriveDeviceSigningKey(sessionSecret, deviceLockKey))
+    .update(payload)
+    .digest("base64url");
+
+  if (!safeCompare(sig, expectedSig)) return { valid: false };
+
+  try {
+    const parsed = JSON.parse(
+      Buffer.from(payload, "base64url").toString("utf8")
+    ) as { d?: string; exp?: number };
+
+    if (!parsed.d || typeof parsed.exp !== "number") return { valid: false };
+    if (Date.now() > parsed.exp) return { valid: false };
+    return { valid: true, label: parsed.d };
+  } catch {
+    return { valid: false };
+  }
+}
+
+export async function isCurrentDeviceTrusted(): Promise<{
+  trusted: boolean;
+  enabled: boolean;
+  label?: string;
+}> {
+  if (!isDeviceLockEnabled()) {
+    return { trusted: true, enabled: false };
+  }
+  const { secret, configured } = getAdminEnvConfig();
+  if (!configured) {
+    return { trusted: false, enabled: true };
+  }
+
+  const cookieStore = await cookies();
+  const token = cookieStore.get(DEVICE_COOKIE_NAME)?.value;
+  const verified = verifyTrustedDeviceToken(token, secret, getDeviceLockKey());
+  return {
+    trusted: verified.valid,
+    enabled: true,
+    label: verified.label,
+  };
+}
+
 export async function isAdminAuthenticated(): Promise<boolean> {
   const { username, secret, configured } = getAdminEnvConfig();
   if (!configured) return false;
+
+  const device = await isCurrentDeviceTrusted();
+  if (device.enabled && !device.trusted) {
+    return false;
+  }
+
   const cookieStore = await cookies();
   const token = cookieStore.get(ADMIN_COOKIE_NAME)?.value;
   return verifySessionToken(token, username, secret);
