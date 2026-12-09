@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
-import { GOOGLE_SITE_VERIFICATION } from "@/lib/seo";
+import {
+  BUSINESS_PROFILE_VERIFICATION,
+  GOOGLE_SITE_VERIFICATION,
+} from "@/lib/seo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   verification: {
     google: GOOGLE_SITE_VERIFICATION,
+    other: {
+      "business-profile-verification": BUSINESS_PROFILE_VERIFICATION,
+    },
   },
 };
 

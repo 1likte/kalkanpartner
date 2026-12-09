@@ -11,6 +11,7 @@ import { getDictionary } from "@/content";
 import { siteConfig } from "@/config/site";
 import { getSiteSettings } from "@/lib/cms";
 import {
+  BUSINESS_PROFILE_VERIFICATION,
   DEFAULT_OG_IMAGE,
   getSiteBaseUrl,
   GOOGLE_SITE_VERIFICATION,
@@ -62,6 +63,9 @@ export async function generateMetadata({
     keywords: dict.meta.keywords,
     verification: {
       google: GOOGLE_SITE_VERIFICATION,
+      other: {
+        "business-profile-verification": BUSINESS_PROFILE_VERIFICATION,
+      },
     },
     robots: {
       index: true,

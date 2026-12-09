@@ -5,6 +5,9 @@ import { siteConfig } from "@/config/site";
 export const GOOGLE_SITE_VERIFICATION =
   "97h3bbZ8QZzwYy1B_AZFtdRdwfoN_NgYAfBBNlFV1CQ";
 
+export const BUSINESS_PROFILE_VERIFICATION =
+  "T6bIcqEx6-8atRaq9vqvMdaxKx47__O7nm6ILpqTu7o";
+
 export const DEFAULT_OG_IMAGE = "/images/hero-business-avenue.jpg";
 
 export function getSiteBaseUrl(): string {
