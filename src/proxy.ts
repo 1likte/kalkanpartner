@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { DEFAULT_LOCALE } from "@/i18n/config";
 
 const RESERVED_SLUGS = new Set([
   "de",
@@ -27,6 +28,11 @@ function resolveAdminPathSlug(): string | null {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
+
+  if (pathname === "/") {
+    return NextResponse.rewrite(new URL(`/${DEFAULT_LOCALE}`, request.url));
+  }
+
   const secretSlug = resolveAdminPathSlug();
 
   if (secretSlug) {
